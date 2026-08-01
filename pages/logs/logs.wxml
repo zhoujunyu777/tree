@@ -1,0 +1,7 @@
+<view class="container">
+  <block wx:for="{{logs}}" wx:key="*this">
+    <view class="log-item">
+      <text>{{item.time}}</text>
+    </view>
+  </block>
+</view>
