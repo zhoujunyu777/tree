@@ -1,0 +1,102 @@
+/* pages/graph/graph.wxss */
+.graph-switch {
+  display: flex;
+  background: var(--white);
+  border-radius: 16rpx;
+  padding: 6rpx;
+  box-shadow: var(--shadow);
+}
+
+.switch-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: var(--text-light);
+}
+
+.switch-item.active {
+  background: var(--primary);
+  color: white;
+  font-weight: 500;
+}
+
+.search-results {
+  margin-top: 20rpx;
+}
+
+.result-title {
+  font-size: 26rpx;
+  color: var(--text-light);
+  padding: 8rpx 0 12rpx;
+}
+
+.result-item {
+  background: var(--white);
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 12rpx;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-name {
+  font-size: 28rpx;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.result-species {
+  font-size: 24rpx;
+  color: var(--text-lighter);
+}
+
+.graph-container {
+  margin-top: 24rpx;
+  min-height: 400rpx;
+}
+
+.graph-card {
+  display: flex;
+  justify-content: space-around;
+  padding: 40rpx 0;
+  background: var(--white);
+  border-radius: 16rpx;
+  box-shadow: var(--shadow);
+  margin-bottom: 20rpx;
+}
+
+.graph-stat {
+  text-align: center;
+}
+
+.graph-num {
+  display: block;
+  font-size: 52rpx;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 8rpx;
+}
+
+.graph-label {
+  font-size: 24rpx;
+  color: var(--text-lighter);
+}
+
+.graph-tip {
+  text-align: center;
+  padding: 20rpx;
+  background: var(--white);
+  border-radius: 16rpx;
+  box-shadow: var(--shadow);
+}
+
+.graph-tip text {
+  display: block;
+  font-size: 26rpx;
+  color: var(--text-light);
+  line-height: 1.8;
+}

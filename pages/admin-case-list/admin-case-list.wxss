@@ -1,0 +1,135 @@
+/* pages/admin-case-list/admin-case-list.wxss */
+.admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.toolbar-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.toolbar-right {
+  display: flex;
+  gap: 20rpx;
+}
+
+.toolbar-btn {
+  font-size: 26rpx;
+  color: var(--primary);
+  padding: 8rpx 16rpx;
+  background: #ebf5f0;
+  border-radius: 8rpx;
+}
+
+.filter-btn {
+  font-size: 26rpx;
+  color: var(--text-light);
+  margin-left: 16rpx;
+  padding: 8rpx 12rpx;
+  background: var(--bg);
+  border-radius: 8rpx;
+}
+
+.filter-dropdown {
+  background: var(--white);
+  border-radius: 12rpx;
+  padding: 8rpx 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.filter-option {
+  padding: 10rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+.filter-option.active {
+  background: var(--primary);
+  color: white;
+}
+
+.admin-case-card {
+  background: var(--white);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow);
+}
+
+.admin-case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.admin-case-header .case-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  flex: 1;
+}
+
+.admin-case-meta {
+  display: flex;
+  gap: 24rpx;
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin-bottom: 8rpx;
+}
+
+.admin-case-code {
+  font-size: 22rpx;
+  color: var(--text-lighter);
+  margin-bottom: 16rpx;
+}
+
+.admin-case-actions {
+  display: flex;
+  gap: 12rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--border);
+}
+
+.action-btn {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+}
+
+.action-btn.edit {
+  color: var(--primary);
+  background: #ebf5f0;
+}
+
+.action-btn.sync {
+  color: #409eff;
+  background: #ecf5ff;
+}
+
+.action-btn.approve {
+  color: var(--success);
+  background: #f0f9eb;
+}
+
+.action-btn.delete {
+  color: var(--danger);
+  background: #fef0f0;
+}
+
+.logout-section {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+.logout-btn {
+  font-size: 28rpx;
+  color: var(--danger);
+}

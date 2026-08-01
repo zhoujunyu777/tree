@@ -1,0 +1,87 @@
+/* pages/case-list/case-list.wxss */
+.filter-scroll {
+  white-space: nowrap;
+  margin-bottom: 16rpx;
+}
+
+.filter-tags {
+  display: inline-flex;
+  gap: 12rpx;
+  padding: 4rpx 0;
+}
+
+.filter-tag {
+  display: inline-block;
+  background: var(--white);
+  border-radius: 32rpx;
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  color: var(--text-light);
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+
+.filter-tag.active {
+  background: var(--primary);
+  color: white;
+}
+
+.result-info {
+  padding: 8rpx 0 16rpx;
+  font-size: 24rpx;
+  color: var(--text-lighter);
+}
+
+.case-card {
+  background: var(--white);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow);
+}
+
+.case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.case-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text);
+  flex: 1;
+}
+
+.case-code {
+  font-size: 22rpx;
+  color: var(--text-lighter);
+  margin-left: 16rpx;
+}
+
+.case-meta {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 8rpx;
+}
+
+.meta-item {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+.case-summary {
+  margin-top: 12rpx;
+  padding: 16rpx;
+  background: var(--bg);
+  border-radius: 8rpx;
+}
+
+.case-summary text {
+  font-size: 26rpx;
+  color: var(--text-light);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}

@@ -1,15 +1,46 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/logs/logs"
+    "pages/case-list/case-list",
+    "pages/case-detail/case-detail",
+    "pages/graph/graph",
+    "pages/admin-login/admin-login",
+    "pages/admin-case-list/admin-case-list",
+    "pages/admin-case-edit/admin-case-edit",
+    "pages/admin-assist/admin-assist"
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#07C160",
-    "navigationBarTitleText": "Tree",
+    "navigationBarBackgroundColor": "#2d6a4f",
+    "navigationBarTitleText": "名木古树案例库",
     "navigationBarTextStyle": "white"
   },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#2d6a4f",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/case-list/case-list",
+        "text": "案例库",
+        "iconPath": "images/tab-case.png",
+        "selectedIconPath": "images/tab-case-active.png"
+      },
+      {
+        "pagePath": "pages/graph/graph",
+        "text": "知识图谱",
+        "iconPath": "images/tab-graph.png",
+        "selectedIconPath": "images/tab-graph-active.png"
+      }
+    ]
+  },
   "style": "v2",
-  "sitemapLocation": "sitemap.json",
-  "lazyCodeLoading": "requiredComponents"
+  "sitemapLocation": "sitemap.json"
 }

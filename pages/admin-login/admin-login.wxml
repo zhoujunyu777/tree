@@ -1,0 +1,44 @@
+<!-- pages/admin-login/admin-login.wxml -->
+<view class="login-container">
+  <view class="login-header">
+    <text class="login-icon">🌳</text>
+    <text class="login-title">名木古树案例库</text>
+    <text class="login-subtitle">管理后台</text>
+  </view>
+
+  <view class="login-form">
+    <view class="form-group">
+      <text class="form-label">用户名</text>
+      <input 
+        class="login-input"
+        placeholder="请输入管理员用户名"
+        value="{{username}}"
+        bindinput="onUsernameInput"
+      />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">密码</text>
+      <input 
+        class="login-input"
+        type="password"
+        placeholder="请输入密码"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+        bindconfirm="onLogin"
+      />
+    </view>
+
+    <button 
+      class="login-btn"
+      bindtap="onLogin"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >登录</button>
+
+    <view class="login-hint">
+      <text>默认账户：admin / admin123</text>
+      <text style="margin-top:8rpx">正式环境请及时修改密码</text>
+    </view>
+  </view>
+</view>

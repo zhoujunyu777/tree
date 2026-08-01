@@ -1,0 +1,244 @@
+<!-- pages/case-detail/case-detail.wxml -->
+<view wx:if="{{!loading && caseInfo}}">
+  <!-- 头部信息 -->
+  <view class="detail-header">
+    <text class="detail-name">{{caseInfo.caseName}}</text>
+    <view class="detail-row">
+      <text class="detail-code">{{caseInfo.caseCode}}</text>
+      <text class="tag tag-info">{{caseInfo.dataStatus === 'reviewed' ? '已审核' : caseInfo.dataStatus}}</text>
+    </view>
+  </view>
+
+  <!-- Tab 切换 -->
+  <scroll-view class="tab-bar" scroll-x="true">
+    <view 
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      data-tab="{{item.key}}"
+      bindtap="onTabChange"
+    >{{item.label}}</view>
+  </scroll-view>
+
+  <!-- 基本信息 -->
+  <view class="tab-content" wx:if="{{activeTab === 'basic'}}">
+    <view class="info-card">
+      <view class="info-title">基本信息</view>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-label">树种</text>
+          <text class="info-value">{{caseInfo.treeSpecies || '—'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">品种</text>
+          <text class="info-value">{{caseInfo.treeVariety || '—'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">分类</text>
+          <text class="info-value">{{caseInfo.treeCategory || '—'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">地区</text>
+          <text class="info-value">{{caseInfo.region || '—'}}</text>
+        </view>
+        <view class="info-item full-width">
+          <text class="info-label">具体位置</text>
+          <text class="info-value">{{caseInfo.specificLocation || '—'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">立地类型</text>
+          <text class="info-value">{{caseInfo.siteType || '—'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">健康状况</text>
+          <text class="info-value">{{caseInfo.healthStatus || '—'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">衰弱等级</text>
+          <text class="info-value">{{caseInfo.weaknessLevel ? '第' + caseInfo.weaknessLevel + '级' : '—'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">观察周期</text>
+          <text class="info-value">{{caseInfo.observationPeriod || '—'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-card" wx:if="{{caseInfo.summary}}">
+      <view class="info-title">案例摘要</view>
+      <view class="info-text">{{caseInfo.summary}}</view>
+    </view>
+
+    <view class="info-card" wx:if="{{caseInfo.sourceName}}">
+      <view class="info-title">资料来源</view>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-label">来源类型</text>
+          <text class="info-value">{{caseInfo.sourceType || '—'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">来源名称</text>
+          <text class="info-value">{{caseInfo.sourceName || '—'}}</text>
+        </view>
+        <view class="info-item full-width" wx:if="{{caseInfo.sourcePage}}">
+          <text class="info-label">页码</text>
+          <text class="info-value">{{caseInfo.sourcePage}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 树体档案 -->
+  <view class="tab-content" wx:if="{{activeTab === 'tree'}}">
+    <view class="info-card" wx:if="{{treeProfile}}">
+      <view class="info-title">树体基础信息</view>
+      <view class="info-grid">
+        <view class="info-item" wx:if="{{treeProfile.treeHeight}}">
+          <text class="info-label">树高</text>
+          <text class="info-value">{{treeProfile.treeHeight}}m</text>
+        </view>
+        <view class="info-item" wx:if="{{treeProfile.breastDiameter}}">
+          <text class="info-label">胸径</text>
+          <text class="info-value">{{treeProfile.breastDiameter}}cm</text>
+        </view>
+        <view class="info-item" wx:if="{{treeProfile.crownWidth}}">
+          <text class="info-label">冠幅</text>
+          <text class="info-value">{{treeProfile.crownWidth}}m</text>
+        </view>
+        <view class="info-item" wx:if="{{treeProfile.estimatedAge}}">
+          <text class="info-label">估测树龄</text>
+          <text class="info-value">{{treeProfile.estimatedAge}}年</text>
+        </view>
+        <view class="info-item" wx:if="{{treeProfile.protectionLevel}}">
+          <text class="info-label">保护级别</text>
+          <text class="info-value">{{treeProfile.protectionLevel}}</text>
+        </view>
+        <view class="info-item full-width" wx:if="{{treeProfile.treeDescription}}">
+          <text class="info-label">树体描述</text>
+          <text class="info-value">{{treeProfile.treeDescription}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-card" wx:if="{{environments.length > 0}}">
+      <view class="info-title">生境信息</view>
+      <view wx:for="{{environments}}" wx:key="id" wx:for-item="env">
+        <view class="info-text">{{env.environmentDesc || env.description || ''}}</view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!treeProfile && environments.length === 0}}">
+      <text>暂无树体档案信息</text>
+    </view>
+  </view>
+
+  <!-- 诊断与救治 -->
+  <view class="tab-content" wx:if="{{activeTab === 'diagnosis'}}">
+    <!-- 症状 -->
+    <view class="info-card" wx:if="{{symptoms.length > 0}}">
+      <view class="info-title">症状表现</view>
+      <view class="list-items">
+        <view class="list-item" wx:for="{{symptoms}}" wx:key="id">
+          <view class="list-item-header">
+            <text class="list-item-name">{{item.symptomName || item.name || ''}}</text>
+            <text class="tag tag-warning" wx:if="{{item.severity}}">{{item.severity}}</text>
+          </view>
+          <text class="list-item-desc" wx:if="{{item.symptomDesc}}">{{item.symptomDesc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 衰弱原因 -->
+    <view class="info-card" wx:if="{{causes.length > 0}}">
+      <view class="info-title">衰弱原因</view>
+      <view class="list-items">
+        <view class="list-item" wx:for="{{causes}}" wx:key="id">
+          <view class="list-item-header">
+            <text class="list-item-name">{{item.causeName || item.name || ''}}</text>
+            <text class="tag tag-info" wx:if="{{item.causeType}}">{{item.causeType}}</text>
+          </view>
+          <text class="list-item-desc" wx:if="{{item.causeDesc}}">{{item.causeDesc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 诊断说明 -->
+    <view class="info-card" wx:if="{{caseInfo.diagnosisDesc}}">
+      <view class="info-title">诊断说明</view>
+      <view class="info-text">{{caseInfo.diagnosisDesc}}</view>
+    </view>
+    <view class="info-card" wx:if="{{caseInfo.weaknessLevelBasis}}">
+      <view class="info-title">衰弱等级判定依据</view>
+      <view class="info-text">{{caseInfo.weaknessLevelBasis}}</view>
+    </view>
+
+    <!-- 养护措施 -->
+    <view class="info-card" wx:if="{{measures.length > 0}}">
+      <view class="info-title">养护救治措施</view>
+      <view class="list-items">
+        <view class="list-item" wx:for="{{measures}}" wx:key="id">
+          <view class="list-item-header">
+            <text class="list-item-name">{{item.measureName || item.name || ''}}</text>
+            <text class="tag tag-primary" wx:if="{{item.measureType}}">{{item.measureType}}</text>
+          </view>
+          <text class="list-item-desc" wx:if="{{item.measureDesc}}">{{item.measureDesc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 效果评估 -->
+    <view class="info-card" wx:if="{{effects.length > 0}}">
+      <view class="info-title">效果评估</view>
+      <view class="list-items">
+        <view class="list-item" wx:for="{{effects}}" wx:key="id">
+          <text class="list-item-desc" wx:if="{{item.effectDesc}}">{{item.effectDesc}}</text>
+        </view>
+      </view>
+      <view class="info-text" wx:if="{{caseInfo.effectLevel}}">
+        综合效果等级：<text class="tag tag-success">{{caseInfo.effectLevel}}</text>
+      </view>
+    </view>
+
+    <view class="info-card" wx:if="{{caseInfo.effectDesc && effects.length === 0}}">
+      <view class="info-title">效果评估</view>
+      <view class="info-text">{{caseInfo.effectDesc}}</view>
+    </view>
+
+    <view class="empty-state" wx:if="{{symptoms.length === 0 && causes.length === 0 && measures.length === 0 && effects.length === 0 && !caseInfo.diagnosisDesc}}">
+      <text>暂无诊断与救治信息</text>
+    </view>
+  </view>
+
+  <!-- 图片资料 -->
+  <view class="tab-content" wx:if="{{activeTab === 'images'}}">
+    <view class="image-grid" wx:if="{{images.length > 0}}">
+      <view 
+        class="image-grid-item"
+        wx:for="{{images}}"
+        wx:key="imageId"
+        data-url="{{item.imagePath}}"
+        bindtap="onPreviewImage"
+      >
+        <image src="{{item.imagePath}}" mode="aspectFill" lazy-load></image>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <text>暂无图片资料</text>
+    </view>
+  </view>
+
+  <!-- 知识图谱入口 -->
+  <view class="graph-entry" wx:if="{{caseInfo.graphSyncStatus === 1}}" bindtap="onViewGraph">
+    <text>📊 查看案例知识图谱</text>
+    <text class="entry-arrow">></text>
+  </view>
+
+  <view style="height:40rpx"></view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading-container" wx:if="{{loading}}">
+  <view class="empty-state">
+    <text>加载中...</text>
+  </view>
+</view>

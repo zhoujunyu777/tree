@@ -1,4 +1,4 @@
 {
-  "usingComponents": {},
-  "navigationBarTitleText": "首页"
+  "navigationBarTitleText": "名木古树案例库",
+  "enablePullDownRefresh": true
 }

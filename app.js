@@ -1,20 +1,19 @@
+// app.js
 App({
   onLaunch() {
-    // 展示本地存储能力
-    const logs = wx.getStorageSync('logs') || []
-    logs.unshift(Date.now())
-    wx.setStorageSync('logs', logs)
-
-    // 登录
-    wx.login({
-      success: res => {
-        // 发送 res.code 到后台换取 openId, sessionKey, unionId
-        console.log('登录成功', res.code)
-      }
-    })
+    // 检查登录状态
+    const token = wx.getStorageSync('admin_token')
+    if (token) {
+      this.globalData.isAdmin = true
+      this.globalData.token = token
+    }
   },
+
   globalData: {
-    userInfo: null,
-    baseUrl: '' // 后端接口地址，部署后填写
+    isAdmin: false,
+    token: '',
+    adminInfo: null,
+    // 后端 API 地址 - 部署后修改 utils/config.js
+    apiBaseUrl: 'https://your-server.com/api'
   }
 })
