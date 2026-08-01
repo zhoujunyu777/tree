@@ -1,102 +1,281 @@
 /* pages/graph/graph.wxss */
+.container {
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* 切换按钮 */
 .graph-switch {
   display: flex;
+  margin: 16rpx 24rpx;
   background: var(--white);
-  border-radius: 16rpx;
+  border-radius: 12rpx;
   padding: 6rpx;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 
 .switch-item {
   flex: 1;
   text-align: center;
-  padding: 16rpx;
-  border-radius: 12rpx;
-  font-size: 28rpx;
+  padding: 14rpx 0;
+  font-size: 26rpx;
   color: var(--text-light);
+  border-radius: 10rpx;
+  transition: all 0.2s;
 }
 
 .switch-item.active {
   background: var(--primary);
-  color: white;
-  font-weight: 500;
+  color: #fff;
+  font-weight: 600;
 }
 
-.search-results {
-  margin-top: 20rpx;
+/* 案例选择器 */
+.case-picker {
+  margin: 0 24rpx 16rpx;
 }
 
-.result-title {
-  font-size: 26rpx;
-  color: var(--text-light);
-  padding: 8rpx 0 12rpx;
-}
-
-.result-item {
-  background: var(--white);
-  border-radius: 12rpx;
-  padding: 20rpx 24rpx;
-  margin-bottom: 12rpx;
-  box-shadow: var(--shadow);
+.picker-display {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.picker-arrow {
+  font-size: 22rpx;
+  color: var(--text-lighter);
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin: 0 24rpx 16rpx;
+  background: var(--white);
+  border-radius: 12rpx;
+  padding: 6rpx 6rpx 6rpx 20rpx;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.search-bar input {
+  flex: 1;
+  height: 64rpx;
+  font-size: 26rpx;
+  color: var(--text);
+}
+
+.search-btn {
+  background: var(--primary);
+  color: #fff;
+  font-size: 26rpx;
+  padding: 12rpx 28rpx;
+  border-radius: 10rpx;
+}
+
+/* 检索结果 */
+.search-results {
+  margin: 0 24rpx;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0 16rpx;
+}
+
+.result-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.result-clear {
+  font-size: 24rpx;
+  color: var(--primary);
+}
+
+.result-list {
+  flex: 1;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--white);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 12rpx;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  transition: all 0.15s;
+}
+
+.result-item:active {
+  background: var(--primary-ghost);
+  border-color: var(--primary-light);
+}
+
+.result-left {
+  display: flex;
+  flex-direction: column;
 }
 
 .result-name {
   font-size: 28rpx;
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .result-species {
-  font-size: 24rpx;
+  font-size: 22rpx;
   color: var(--text-lighter);
+  margin-top: 6rpx;
 }
 
-.graph-container {
-  margin-top: 24rpx;
-  min-height: 400rpx;
-}
-
-.graph-card {
+.result-right {
   display: flex;
-  justify-content: space-around;
-  padding: 40rpx 0;
-  background: var(--white);
+  align-items: center;
+}
+
+.result-score {
+  font-size: 22rpx;
+  color: var(--accent);
+  margin-right: 10rpx;
+}
+
+.result-arrow {
+  font-size: 28rpx;
+  color: var(--text-faint);
+}
+
+/* Canvas 图谱区 */
+.graph-canvas-wrapper {
+  margin: 0 24rpx;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
   border-radius: 16rpx;
-  box-shadow: var(--shadow);
-  margin-bottom: 20rpx;
+  background: #fafbfc;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
-.graph-stat {
-  text-align: center;
+.graph-canvas {
+  width: 100%;
+  height: 100%;
 }
 
-.graph-num {
-  display: block;
-  font-size: 52rpx;
-  font-weight: bold;
-  color: var(--primary);
-  margin-bottom: 8rpx;
+/* 图例 */
+.graph-legend {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  padding: 10rpx 14rpx;
+  background: rgba(255,255,255,0.92);
+  border-radius: 10rpx;
 }
 
-.graph-label {
-  font-size: 24rpx;
+.legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.legend-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  margin-right: 6rpx;
+}
+
+.legend-label {
+  font-size: 20rpx;
+  color: var(--text-light);
+}
+
+/* 统计信息 */
+.graph-stats {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  display: flex;
+  gap: 16rpx;
+  padding: 10rpx 16rpx;
+  background: rgba(255,255,255,0.92);
+  border-radius: 10rpx;
+}
+
+.stat-item {
+  font-size: 22rpx;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* 空状态 */
+.graph-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--text-light);
+}
+
+.empty-hint {
+  font-size: 22rpx;
+  color: var(--text-faint);
+  margin-top: 6rpx;
+}
+
+/* 加载中 */
+.graph-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 26rpx;
   color: var(--text-lighter);
 }
 
-.graph-tip {
+/* 底部提示 */
+.graph-tip-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
   text-align: center;
-  padding: 20rpx;
-  background: var(--white);
-  border-radius: 16rpx;
-  box-shadow: var(--shadow);
-}
-
-.graph-tip text {
-  display: block;
-  font-size: 26rpx;
-  color: var(--text-light);
-  line-height: 1.8;
+  padding: 10rpx;
+  font-size: 20rpx;
+  color: var(--text-faint);
+  background: rgba(255,255,255,0.7);
 }

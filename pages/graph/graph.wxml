@@ -14,54 +14,96 @@
     >案例图谱</view>
   </view>
 
+  <!-- 案例选择器（单案例图谱模式） -->
+  <view class="case-picker" wx:if="{{graphType === 'case'}}">
+    <picker mode="selector" range="{{caseNameList}}" value="{{casePickerIndex}}" bindchange="onSelectCase">
+      <view class="picker-display">
+        <text>{{caseNameList[casePickerIndex] || '请选择案例'}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
   <!-- 知识检索 -->
-  <view class="search-bar" style="margin-top:20rpx">
+  <view class="search-bar">
     <input 
       placeholder="搜索树种、症状、养护措施..."
       value="{{searchKeyword}}"
       bindinput="onSearchInput"
       bindconfirm="onSearch"
+      confirm-type="search"
     />
     <text class="search-btn" bindtap="onSearch">检索</text>
   </view>
 
-  <!-- 检索结果 -->
+  <!-- 检索结果列表 -->
   <view wx:if="{{searchResults.length > 0}}" class="search-results">
-    <view class="result-title">检索结果 ({{searchResults.length}})</view>
-    <view 
-      class="result-item"
-      wx:for="{{searchResults}}"
-      wx:key="caseId"
-      data-id="{{item.caseId}}"
-      bindtap="onTapSearchResult"
-    >
-      <text class="result-name">{{item.caseName || '未命名'}}</text>
-      <text class="result-species">{{item.treeSpecies || ''}}</text>
+    <view class="result-header">
+      <text class="result-title">检索结果 ({{searchResults.length}})</text>
+      <text class="result-clear" bindtap="onClearSearch">清除</text>
     </view>
+    <scroll-view scroll-y="true" class="result-list">
+      <view 
+        class="result-item"
+        wx:for="{{searchResults}}"
+        wx:key="caseId"
+        data-id="{{item.caseId}}"
+        bindtap="onTapSearchResult"
+      >
+        <view class="result-left">
+          <text class="result-name">{{item.caseName || '未命名'}}</text>
+          <text class="result-species">{{item.treeSpecies || ''}}</text>
+        </view>
+        <view class="result-right">
+          <text class="result-score" wx:if="{{item.score}}">匹配度: {{item.score}}</text>
+          <text class="result-arrow">></text>
+        </view>
+      </view>
+    </scroll-view>
   </view>
 
-  <!-- 图谱展示区 -->
-  <view class="graph-container">
-    <view wx:if="{{graphData}}" class="graph-info">
-      <view class="graph-card">
-        <view class="graph-stat">
-          <text class="graph-num">{{graphData.nodeCount || 0}}</text>
-          <text class="graph-label">节点数</text>
-        </view>
-        <view class="graph-stat">
-          <text class="graph-num">{{graphData.relationCount || 0}}</text>
-          <text class="graph-label">关系数</text>
-        </view>
-      </view>
-      <view class="graph-tip">
-        <text>知识图谱由 Neo4j 图数据库驱动</text>
-        <text style="font-size:22rpx;color:#999">节点类型包含：案例、树种、症状、原因、措施、效果、图片</text>
+  <!-- 图谱 Canvas -->
+  <view class="graph-canvas-wrapper" wx:if="{{!searchResults.length}}">
+    <canvas 
+      type="2d" 
+      id="graphCanvas" 
+      class="graph-canvas"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtap="onCanvasTap"
+    ></canvas>
+    
+    <!-- 图例 -->
+    <view class="graph-legend">
+      <view class="legend-item" wx:for="{{legend}}" wx:key="type">
+        <view class="legend-dot" style="background:{{item.color}}"></view>
+        <text class="legend-label">{{item.label}}</text>
       </view>
     </view>
-    <view class="empty-state" wx:else>
-      <text style="font-size:80rpx;margin-bottom:16rpx">📊</text>
-      <text>部署后端及 Neo4j 后可查看</text>
-      <text style="font-size:24rpx;color:#999;margin-top:8rpx">知识图谱可视化展示</text>
+
+    <!-- 统计信息 -->
+    <view class="graph-stats" wx:if="{{graphStats.nodeCount > 0}}">
+      <text class="stat-item">节点: {{graphStats.nodeCount}}</text>
+      <text class="stat-item">关系: {{graphStats.relationCount}}</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="graph-empty" wx:if="{{graphStats.nodeCount === 0 && !loading}}">
+      <text class="empty-icon">📊</text>
+      <text class="empty-text">暂无图谱数据</text>
+      <text class="empty-hint" wx:if="{{graphType === 'global'}}">需先在管理端创建案例</text>
+      <text class="empty-hint" wx:else>请在上方选择案例</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="graph-loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 操作提示 -->
+    <view class="graph-tip-bar">
+      <text>双指缩放 | 单指拖动 | 点击节点查看详情</text>
     </view>
   </view>
 </view>

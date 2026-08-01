@@ -27,3 +27,7 @@ npm-debug.log*
 
 # 微信开发者工具缓存
 miniprogram_npm/
+
+# 项目记忆和原始参考项目
+.workbuddy/
+original_project/

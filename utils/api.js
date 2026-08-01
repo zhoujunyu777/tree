@@ -353,6 +353,69 @@ function assistExtractFile(filePath) {
   })
 }
 
+// ==================== Excel 导入导出 ====================
+
+/**
+ * 下载案例导入模板
+ */
+function downloadImportTemplate() {
+  return new Promise((resolve, reject) => {
+    const token = wx.getStorageSync('admin_token')
+    wx.downloadFile({
+      url: config.apiBaseUrl + '/admin/cases/import-template',
+      header: {
+        'Authorization': 'Bearer ' + token
+      },
+      success(res) {
+        if (res.statusCode === 200) {
+          resolve(res.tempFilePath)
+        } else {
+          wx.showToast({ title: '下载模板失败', icon: 'none' })
+          reject(res)
+        }
+      },
+      fail(err) {
+        wx.showToast({ title: '下载失败', icon: 'none' })
+        reject(err)
+      }
+    })
+  })
+}
+
+/**
+ * 导入 Excel 案例数据
+ */
+function importCases(filePath, mode = 'skipDuplicate') {
+  return new Promise((resolve, reject) => {
+    const token = wx.getStorageSync('admin_token')
+    wx.uploadFile({
+      url: config.apiBaseUrl + '/admin/cases/import?mode=' + mode,
+      filePath: filePath,
+      name: 'file',
+      header: {
+        'Authorization': 'Bearer ' + token
+      },
+      success(res) {
+        try {
+          const data = JSON.parse(res.data)
+          if (data.code === 200 || data.code === 0) {
+            resolve(data.data !== undefined ? data.data : data)
+          } else {
+            wx.showToast({ title: data.message || '导入失败', icon: 'none' })
+            reject(data)
+          }
+        } catch (e) {
+          resolve(res.data)
+        }
+      },
+      fail(err) {
+        wx.showToast({ title: '导入失败', icon: 'none' })
+        reject(err)
+      }
+    })
+  })
+}
+
 // ==================== 工具函数 ====================
 
 function getAuthHeader() {
@@ -397,5 +460,7 @@ module.exports = {
   getGlobalGraph,
   assistExtract,
   assistExtractFile,
+  downloadImportTemplate,
+  importCases,
   checkAdminAuth
 }

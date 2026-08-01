@@ -7,6 +7,8 @@
     </view>
     <view class="toolbar-right">
       <text class="toolbar-btn" bindtap="onAssist">🤖 AI辅助</text>
+      <text class="toolbar-btn" bindtap="onDownloadTemplate">📥 模板</text>
+      <text class="toolbar-btn" bindtap="onImportExcel">📤 导入</text>
       <text class="toolbar-btn" bindtap="onAdd">+ 新增</text>
     </view>
   </view>

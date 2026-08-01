@@ -164,5 +164,67 @@ Page({
         }
       }
     })
+  },
+
+  // 下载Excel模板
+  async onDownloadTemplate() {
+    wx.showLoading({ title: '下载中...' })
+    try {
+      const tempPath = await api.downloadImportTemplate()
+      wx.hideLoading()
+      // 打开文件预览
+      wx.openDocument({
+        filePath: tempPath,
+        fileType: 'xlsx',
+        showMenu: true,
+        success: () => {},
+        fail: () => {
+          wx.showToast({ title: '请安装WPS或Office查看', icon: 'none' })
+        }
+      })
+    } catch (e) {
+      wx.hideLoading()
+    }
+  },
+
+  // 导入Excel案例
+  onImportExcel() {
+    wx.showActionSheet({
+      itemList: ['跳过重复案例', '覆盖重复案例'],
+      success: (res) => {
+        const mode = res.tapIndex === 0 ? 'skipDuplicate' : 'updateDuplicate'
+        wx.chooseMessageFile({
+          count: 1,
+          type: 'file',
+          extension: ['xlsx', 'xls'],
+          success: async (chooseRes) => {
+            const file = chooseRes.tempFiles[0]
+            wx.showLoading({ title: '导入中...' })
+            try {
+              const result = await api.importCases(file.path, mode)
+              wx.hideLoading()
+              
+              let msg = '导入完成'
+              if (result) {
+                const parts = []
+                if (result.successCount !== undefined) parts.push('成功: ' + result.successCount)
+                if (result.failCount !== undefined && result.failCount > 0) parts.push('失败: ' + result.failCount)
+                if (result.skipCount !== undefined && result.skipCount > 0) parts.push('跳过: ' + result.skipCount)
+                if (parts.length > 0) msg = parts.join(', ')
+              }
+              
+              wx.showModal({
+                title: '导入结果',
+                content: msg,
+                showCancel: false,
+                success: () => this.loadCases(true)
+              })
+            } catch (e) {
+              wx.hideLoading()
+            }
+          }
+        })
+      }
+    })
   }
 })

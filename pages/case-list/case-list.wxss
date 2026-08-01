@@ -1,49 +1,63 @@
-/* pages/case-list/case-list.wxss */
+/* pages/case-list/case-list.wxss - 高级感重设计 */
+
+/* 筛选标签 - 更精致 */
 .filter-scroll {
   white-space: nowrap;
-  margin-bottom: 16rpx;
+  margin-bottom: 20rpx;
 }
 
 .filter-tags {
   display: inline-flex;
-  gap: 12rpx;
+  gap: 14rpx;
   padding: 4rpx 0;
 }
 
 .filter-tag {
   display: inline-block;
   background: var(--white);
-  border-radius: 32rpx;
-  padding: 12rpx 28rpx;
+  border-radius: 48rpx;
+  padding: 14rpx 32rpx;
   font-size: 26rpx;
   color: var(--text-light);
-  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+  box-shadow: var(--shadow-sm);
+  border: 1rpx solid var(--border-light);
+  letter-spacing: 0.02em;
 }
 
 .filter-tag.active {
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
   color: white;
+  border-color: transparent;
+  font-weight: 500;
+  box-shadow: 0 4rpx 16rpx rgba(26, 58, 92, 0.2);
 }
 
 .result-info {
-  padding: 8rpx 0 16rpx;
+  padding: 12rpx 0 20rpx;
   font-size: 24rpx;
-  color: var(--text-lighter);
+  color: var(--text-faint);
+  letter-spacing: 0.02em;
 }
 
+/* 案例卡片 - 更精致 */
 .case-card {
   background: var(--white);
-  border-radius: 16rpx;
-  padding: 24rpx;
-  margin-bottom: 16rpx;
-  box-shadow: var(--shadow);
+  border-radius: var(--radius-lg);
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow-md);
+  border: 1rpx solid var(--border-light);
+}
+
+.case-card:active {
+  background: var(--bg-warm);
 }
 
 .case-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12rpx;
+  align-items: flex-start;
+  margin-bottom: 14rpx;
 }
 
 .case-name {
@@ -51,18 +65,23 @@
   font-weight: 600;
   color: var(--text);
   flex: 1;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
 }
 
 .case-code {
   font-size: 22rpx;
-  color: var(--text-lighter);
+  color: var(--text-faint);
   margin-left: 16rpx;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+  padding-top: 4rpx;
 }
 
 .case-meta {
   display: flex;
   gap: 24rpx;
-  margin-bottom: 8rpx;
+  margin-bottom: 10rpx;
 }
 
 .meta-item {
@@ -71,15 +90,16 @@
 }
 
 .case-summary {
-  margin-top: 12rpx;
-  padding: 16rpx;
-  background: var(--bg);
-  border-radius: 8rpx;
+  margin-top: 16rpx;
+  padding: 20rpx;
+  background: var(--bg-warm);
+  border-radius: var(--radius-sm);
 }
 
 .case-summary text {
   font-size: 26rpx;
   color: var(--text-light);
+  line-height: 1.7;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;

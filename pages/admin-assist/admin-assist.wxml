@@ -45,6 +45,12 @@
     <text class="btn-clear" bindtap="onClear">清空</text>
   </view>
 
+  <!-- 演示模式（无需API Key） -->
+  <view class="demo-section">
+    <text class="demo-hint" wx:if="{{!result}}">💡 没有 API Key？先看看演示效果：</text>
+    <text class="demo-btn" wx:if="{{!result}}" bindtap="onLoadDemo">加载演示数据</text>
+  </view>
+
   <!-- 抽取结果 -->
   <view wx:if="{{result}}" class="result-section">
     <view class="result-header">
