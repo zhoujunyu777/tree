@@ -3,10 +3,10 @@
 const config = {
   // 后端 API 基础地址（微信小程序要求 HTTPS）
   // 开发阶段可在微信开发者工具中勾选"不校验合法域名"
-  apiBaseUrl: 'https://your-server.com/api',
+  apiBaseUrl: 'https://aqua-parameter-prelaw.ngrok-free.dev/api',
 
   // 图片预览基础地址
-  imageBaseUrl: 'https://your-server.com/api/file/view?path=',
+  imageBaseUrl: 'https://aqua-parameter-prelaw.ngrok-free.dev/api/file/view?path=',
 
   // 案例图片路径前缀
   caseImagePath: 'cases',

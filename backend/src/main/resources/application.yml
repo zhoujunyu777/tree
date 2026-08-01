@@ -1,0 +1,99 @@
+# 名木古树养护救治案例库平台 — 后端配置（最小骨架）
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.neo4j.Neo4jAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.neo4j.Neo4jDataAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.neo4j.Neo4jReactiveDataAutoConfiguration
+  application:
+    name: ancient-tree-case-platform
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./data/ancient_tree_db;MODE=MySQL;DATABASE_TO_LOWER=TRUE;INIT=RUNSCRIPT FROM 'classpath:init-data.sql'
+    username: sa
+    password:
+    hikari:
+      minimum-idle: 2
+      maximum-pool-size: 10
+      auto-commit: true
+      idle-timeout: 30000
+      pool-name: AncientTreeH2HikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+# 更换为自己的密码
+  neo4j:
+    uri: ${NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ${NEO4J_USERNAME:neo4j}
+      password: ${NEO4J_PASSWORD:123456789}
+
+# 本地上传目录（相对路径相对进程工作目录，一般为项目根）
+file:
+  upload:
+    dir: ./uploads
+
+# MyBatis Plus（无 Mapper 时可正常启动；新增实体后使用下方 type-aliases）
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.ancienttree.platform.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: AUTO
+      table-underline: true
+
+knife4j:
+  enable: true
+  openapi:
+    title: 名木古树养护救治案例库平台 API 文档
+    description: 名木古树养护救治案例库平台接口文档
+    version: 1.0.0
+    contact:
+      name: 开发团队
+    license: Apache 2.0
+    license-url: https://www.apache.org/licenses/LICENSE-2.0.html
+    servers:
+      - url: http://localhost:8080
+        description: 本地环境
+
+# SiliconFlow DeepSeek 辅助抽取配置
+siliconflow:
+  api-key: ${SILICONFLOW_API_KEY:}
+  api-url: https://api.siliconflow.cn/v1/chat/completions
+  model: deepseek-ai/DeepSeek-V3.2
+
+ocr:
+  enabled: false
+  service-url: ${OCR_SERVICE_URL:}
+
+logging:
+  level:
+    root: INFO
+    com.ancienttree.platform: DEBUG
+    com.baomidou.mybatisplus: INFO
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+  file:
+    name: logs/application.log
+    max-size: 10MB
+    max-history: 30
