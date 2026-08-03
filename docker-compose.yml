@@ -1,0 +1,24 @@
+services:
+  ancient-tree-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ancient-tree-api:demo
+    container_name: ancient-tree-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_DATASOURCE_URL: "jdbc:h2:file:/app/data/ancient_tree_db;MODE=MySQL;DATABASE_TO_LOWER=TRUE;INIT=RUNSCRIPT FROM 'classpath:init-data.sql'"
+      FILE_UPLOAD_DIR: /app/uploads
+      SILICONFLOW_API_KEY: ${SILICONFLOW_API_KEY:-}
+      SILICONFLOW_VISION_MODEL: ${SILICONFLOW_VISION_MODEL:-Qwen/Qwen2.5-VL-72B-Instruct}
+      AI_DIAGNOSIS_FALLBACK_ENABLED: "true"
+    volumes:
+      - ancient-tree-data:/app/data
+      - ancient-tree-uploads:/app/uploads
+
+volumes:
+  ancient-tree-data:
+  ancient-tree-uploads:

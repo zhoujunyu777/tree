@@ -44,9 +44,9 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @Bean
     public RestTemplate restTemplate() {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(30000); // 连接超时30秒
-        factory.setReadTimeout(120000); // 读取超时120秒
+        // 答辩网络不稳定时尽快切换到本地案例规则分析，避免长时间无响应。
+        factory.setConnectTimeout(8000);
+        factory.setReadTimeout(45000);
         return new RestTemplate(factory);
     }
 }
-
