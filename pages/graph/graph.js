@@ -3,6 +3,7 @@ const api = require('../../utils/api')
 
 // 节点配色
 const COLORS = {
+  center: '#1a3a5c',
   case: '#1a3a5c',
   species: '#2d6a4f',
   symptom: '#d4843a',
@@ -18,73 +19,53 @@ const LABELS = {
   cause: '原因', measure: '措施', effect: '效果', environment: '生境'
 }
 
-// 简单力导向布局
-function forceLayout(nodes, edges, width, height, iterations) {
-  const area = width * height
-  const k = Math.sqrt(area / nodes.length) * 0.35
-  const maxIter = iterations || 100
-  const temp0 = Math.min(width, height) * 0.1
-
-  // 初始化随机位置
-  nodes.forEach(n => {
-    if (!n._x) { n._x = width / 2 + (Math.random() - 0.5) * width * 0.6 }
-    if (!n._y) { n._y = height / 2 + (Math.random() - 0.5) * height * 0.6 }
-    n._vx = 0
-    n._vy = 0
+// 环形布局：把节点均匀分布在一个圆环上，手机上清晰、不重叠
+function radialLayout(nodes, cx, cy, radius, startOffset) {
+  const n = nodes.length
+  if (n === 0) return
+  nodes.forEach((node, i) => {
+    const angle = -Math.PI / 2 + (startOffset || 0) + (i / n) * Math.PI * 2
+    node._x = cx + Math.cos(angle) * radius
+    node._y = cy + Math.sin(angle) * radius
   })
-
-  for (let iter = 0; iter < maxIter; iter++) {
-    const temp = temp0 * (1 - iter / maxIter)
-    
-    // 斥力：每对节点
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const dx = nodes[i]._x - nodes[j]._x
-        const dy = nodes[i]._y - nodes[j]._y
-        let dist = Math.sqrt(dx * dx + dy * dy)
-        if (dist < 1) dist = 1
-        const force = (k * k) / dist
-        const fx = (dx / dist) * force
-        const fy = (dy / dist) * force
-        nodes[i]._vx += fx
-        nodes[i]._vy += fy
-        nodes[j]._vx -= fx
-        nodes[j]._vy -= fy
-      }
-    }
-
-    // 引力：每条边
-    edges.forEach(e => {
-      const dx = e.source._x - e.target._x
-      const dy = e.source._y - e.target._y
-      let dist = Math.sqrt(dx * dx + dy * dy)
-      if (dist < 1) dist = 1
-      const force = (dist * dist) / k
-      const fx = (dx / dist) * force * 0.3
-      const fy = (dy / dist) * force * 0.3
-      e.source._vx -= fx
-      e.source._vy -= fy
-      e.target._vx += fx
-      e.target._vy += fy
-    })
-
-    // 应用速度
-    nodes.forEach(n => {
-      const speed = Math.sqrt(n._vx * n._vx + n._vy * n._vy)
-      if (speed > temp) {
-        n._vx = (n._vx / speed) * temp
-        n._vy = (n._vy / speed) * temp
-      }
-      n._x += n._vx
-      n._y += n._vy
-      // 边界限制
-      n._x = Math.max(30, Math.min(width - 30, n._x))
-      n._y = Math.max(30, Math.min(height - 30, n._y))
-      n._vx *= 0.85
-      n._vy *= 0.85
-    })
-  }
 }
+
+// 多环布局：节点较多时分为内外两圈。
+// 把排在前面的（通常更大的）节点放外圈，剩下的放内圈，并错开角度，避免重叠
+function radialLayoutRings(nodes, cx, cy, outerR) {
+  const n = nodes.length
+  if (n === 0) return
+  if (n <= 10) {
+    radialLayout(nodes, cx, cy, outerR)
+    return
+  }
+  const outerCount = Math.ceil(n / 2)
+  const outer = nodes.slice(0, outerCount)
+  const inner = nodes.slice(outerCount)
+  const innerR = Math.max(outerR * 0.6, 68)
+  radialLayout(outer, cx, cy, outerR, Math.PI / n)
+  radialLayout(inner, cx, cy, innerR, 0)
+}
+
+// 树种节点大小随案例数递增，最多约 18px
+function speciesRadius(count) {
+  return Math.round(13 + Math.min(count || 1, 20) * 0.25)
+}
+
+const CASE_LEGEND = [
+  { type: 'case', label: '案例', color: COLORS.case },
+  { type: 'species', label: '树种', color: COLORS.species },
+  { type: 'symptom', label: '症状', color: COLORS.symptom },
+  { type: 'cause', label: '原因', color: COLORS.cause },
+  { type: 'measure', label: '措施', color: COLORS.measure },
+  { type: 'effect', label: '效果', color: COLORS.effect },
+  { type: 'environment', label: '生境', color: COLORS.environment }
+]
+
+const GLOBAL_LEGEND = [
+  { type: 'center', label: '案例库', color: COLORS.center },
+  { type: 'species', label: '树种（含案例数）', color: COLORS.species }
+]
 
 Page({
   data: {
@@ -94,14 +75,7 @@ Page({
     casePickerIndex: 0,
     searchKeyword: '',
     searchResults: [],
-    legend: [
-      { type: 'case', label: '案例', color: COLORS.case },
-      { type: 'species', label: '树种', color: COLORS.species },
-      { type: 'symptom', label: '症状', color: COLORS.symptom },
-      { type: 'cause', label: '原因', color: COLORS.cause },
-      { type: 'measure', label: '措施', color: COLORS.measure },
-      { type: 'effect', label: '效果', color: COLORS.effect }
-    ],
+    legend: GLOBAL_LEGEND,
     graphStats: { nodeCount: 0, relationCount: 0 },
     loading: false
   },
@@ -119,6 +93,8 @@ Page({
   _touchStartY: 0,
   _touchOffsetX: 0,
   _touchOffsetY: 0,
+  _pinchStartDist: null,
+  _pinchStartScale: 1,
   _lastTapTime: 0,
   _animTimer: null,
 
@@ -158,6 +134,29 @@ Page({
     })
   },
 
+  // 根据节点包围盒自动缩放居中，保证整张图都落在可视范围内
+  fitGraph() {
+    const nodes = this._nodes
+    const w = this._canvasWidth
+    const h = this._canvasHeight
+    if (!nodes.length || !w || !h) return
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
+    nodes.forEach(n => {
+      if (n._x < minX) minX = n._x
+      if (n._y < minY) minY = n._y
+      if (n._x > maxX) maxX = n._x
+      if (n._y > maxY) maxY = n._y
+    })
+    const bw = Math.max(maxX - minX, 1)
+    const bh = Math.max(maxY - minY, 1)
+    const pad = 70
+    let scale = Math.min((w - pad * 2) / bw, (h - pad * 2) / bh)
+    scale = Math.max(0.35, Math.min(scale, 1.2))
+    this._scale = scale
+    this._offsetX = (w - (minX + maxX) * scale) / 2
+    this._offsetY = (h - (minY + maxY) * scale) / 2
+  },
+
   // 加载案例列表
   async loadCaseList() {
     try {
@@ -173,7 +172,7 @@ Page({
   // 切换图谱类型
   onSwitchGraph(e) {
     const type = e.currentTarget.dataset.type
-    this.setData({ graphType: type, searchResults: [] })
+    this.setData({ graphType: type, searchResults: [], legend: type === 'global' ? GLOBAL_LEGEND : CASE_LEGEND })
     this.loadGraph()
   },
 
@@ -193,80 +192,71 @@ Page({
     }
   },
 
-  // 全局图谱
+  // 全局图谱：按树种聚合的辐射图（手机端友好，不再是几百个节点堆在一起）
   async loadGlobalGraph() {
     if (!this._ctx) return
     this.setData({ loading: true })
     try {
       const res = await api.getCaseList({ page: 1, size: 200 })
       const cases = res.records || []
-      
-      const nodeMap = new Map()
-      const edges = []
 
-      function getOrCreateNode(id, name, type) {
-        const key = type + ':' + name
-        if (nodeMap.has(key)) return nodeMap.get(key)
-        const node = { id: key, name: name, type: type, _x: 0, _y: 0 }
-        nodeMap.set(key, node)
-        return node
-      }
-
-      // 为每个案例创建节点和关系
+      // 按树种聚合案例
+      const speciesMap = new Map()
       cases.forEach(c => {
-        const caseNode = getOrCreateNode(c.caseId, c.caseName || c.caseCode, 'case')
-        
-        if (c.treeSpecies) {
-          const spNode = getOrCreateNode(null, c.treeSpecies, 'species')
-          edges.push({ source: caseNode, target: spNode })
-        }
-        
-        // 如果有详情数据，构建更多关系
-        if (c.symptoms) {
-          (Array.isArray(c.symptoms) ? c.symptoms : []).forEach(s => {
-            const sNode = getOrCreateNode(null, s.symptomName || s.name, 'symptom')
-            edges.push({ source: caseNode, target: sNode })
-          })
-        }
-        if (c.causes) {
-          (Array.isArray(c.causes) ? c.causes : []).forEach(ca => {
-            const caNode = getOrCreateNode(null, ca.causeName || ca.name, 'cause')
-            edges.push({ source: caseNode, target: caNode })
-          })
-        }
-        if (c.measures) {
-          (Array.isArray(c.measures) ? c.measures : []).forEach(m => {
-            const mNode = getOrCreateNode(null, m.measureName || m.name, 'measure')
-            edges.push({ source: caseNode, target: mNode })
-          })
-        }
-        if (c.effects) {
-          (Array.isArray(c.effects) ? c.effects : []).forEach(ef => {
-            const efNode = getOrCreateNode(null, ef.effectDesc || ef.name || '效果', 'effect')
-            edges.push({ source: caseNode, target: efNode })
-          })
-        }
+        const name = (c.treeSpecies || '未知树种').trim()
+        if (!speciesMap.has(name)) speciesMap.set(name, { name, count: 0, cases: [] })
+        const sp = speciesMap.get(name)
+        sp.count += 1
+        sp.cases.push({ caseId: c.caseId, caseName: c.caseName || c.caseCode || '未命名' })
       })
 
-      const nodes = Array.from(nodeMap.values())
+      const sorted = Array.from(speciesMap.values()).sort((a, b) => b.count - a.count)
+      const top = sorted.slice(0, 14)
+      const rest = sorted.slice(14)
+      if (rest.length) {
+        top.push({ name: '其他', count: rest.reduce((sum, s) => sum + s.count, 0), cases: [] })
+      }
+
+      const center = { id: 'center', name: '古树案例库', type: 'center', _x: 0, _y: 0 }
+      const nodes = [center]
+      const edges = []
+      top.forEach(sp => {
+        const node = {
+          id: 'species:' + sp.name,
+          name: sp.name,
+          type: 'species',
+          count: sp.count,
+          cases: sp.cases,
+          _x: 0,
+          _y: 0
+        }
+        nodes.push(node)
+        edges.push({ source: center, target: node })
+      })
+
+      const w = this._canvasWidth
+      const h = this._canvasHeight
+      const cx = w / 2
+      const cy = h / 2
+      center._x = cx
+      center._y = cy
+      radialLayoutRings(nodes.slice(1), cx, cy, Math.max(Math.min(cx, cy) - 45, 80))
+
       this._nodes = nodes
       this._edges = edges
-      this._offsetX = 0
-      this._offsetY = 0
-      this._scale = 1
-
       this.setData({
-        graphStats: { nodeCount: nodes.length, relationCount: edges.length },
+        graphStats: { nodeCount: nodes.length - 1, relationCount: edges.length },
         loading: false
       })
 
+      this.fitGraph()
       this.renderGraph()
     } catch (e) {
       this.setData({ loading: false })
     }
   },
 
-  // 单案例图谱
+  // 单案例图谱：案例在中心，症状/原因/措施/效果环绕排列
   async loadSingleCaseGraph() {
     if (!this._ctx) return
     const cases = this.data.cases
@@ -291,7 +281,8 @@ Page({
         id: 'case:' + caseId,
         name: detail.caseName || detail.caseCode || '案例',
         type: 'case',
-        _x: 0, _y: 0
+        _x: 0,
+        _y: 0
       }
       nodeMap.set(caseNode.id, caseNode)
 
@@ -321,24 +312,33 @@ Page({
           id: 'species:' + detail.treeSpecies,
           name: detail.treeSpecies + (detail.treeVariety ? ' (' + detail.treeVariety + ')' : ''),
           type: 'species',
-          _x: 0, _y: 0
+          _x: 0,
+          _y: 0
         }
         nodeMap.set(spNode.id, spNode)
         edges.push({ source: caseNode, target: spNode })
       }
 
       const nodes = Array.from(nodeMap.values())
+      const w = this._canvasWidth
+      const h = this._canvasHeight
+      caseNode._x = w / 2
+      caseNode._y = h / 2
+      radialLayoutRings(
+        nodes.filter(n => n.type !== 'case'),
+        w / 2,
+        h / 2,
+        Math.max(Math.min(w, h) / 2 - 55, 70)
+      )
+
       this._nodes = nodes
       this._edges = edges
-      this._offsetX = 0
-      this._offsetY = 0
-      this._scale = 1
-
       this.setData({
         graphStats: { nodeCount: nodes.length, relationCount: edges.length },
         loading: false
       })
 
+      this.fitGraph()
       this.renderGraph()
     } catch (e) {
       this.setData({ loading: false })
@@ -363,15 +363,11 @@ Page({
       return
     }
 
-    // 力布局
-    forceLayout(nodes, edges, w * 1.5, h * 1.5, 80)
-
-    // 绘制
     ctx.clearRect(0, 0, w, h)
 
     // 边
-    ctx.lineWidth = 1.2
-    ctx.strokeStyle = 'rgba(180,190,200,0.5)'
+    ctx.lineWidth = 1
+    ctx.strokeStyle = 'rgba(150,165,180,0.45)'
     edges.forEach(e => {
       const x1 = e.source._x * s + ox
       const y1 = e.source._y * s + oy
@@ -389,10 +385,14 @@ Page({
     nodes.forEach(n => {
       const x = n._x * s + ox
       const y = n._y * s + oy
-      if (x < -60 || x > w + 60 || y < -60 || y > h + 60) return
+      if (x < -80 || x > w + 80 || y < -80 || y > h + 80) return
+
+      let r = 13
+      if (n.type === 'center') r = 22
+      else if (n.type === 'case') r = 16
+      else if (n.type === 'species') r = speciesRadius(n.count)
 
       const color = COLORS[n.type] || '#999'
-      const r = n.type === 'case' ? 16 : 11
 
       // 阴影
       ctx.beginPath()
@@ -411,18 +411,30 @@ Page({
       ctx.lineWidth = 2
       ctx.stroke()
 
-      // 标签
-      ctx.fillStyle = '#333'
-      ctx.font = '10px sans-serif'
+      // 标签（白色底块 + 文字，确保即使相邻也不会糊成一团）
+      const isBig = n.type === 'species' || n.type === 'center'
+      ctx.font = isBig ? '11px sans-serif' : '10px sans-serif'
       ctx.textAlign = 'center'
       ctx.textBaseline = 'top'
-      const label = n.name.length > 5 ? n.name.slice(0, 5) + '..' : n.name
+      const maxLen = isBig ? 5 : 6
+      const label = n.name.length > maxLen ? n.name.slice(0, maxLen) + '..' : n.name
+      const labelW = ctx.measureText(label).width
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'
+      ctx.fillRect(x - labelW / 2 - 3, y + r + 3, labelW + 6, isBig ? 15 : 14)
+      ctx.fillStyle = '#333'
       ctx.fillText(label, x, y + r + 4)
-    })
 
-    // 动画循环（让布局继续收敛）
-    if (this._animTimer) clearTimeout(this._animTimer)
-    this._animTimer = setTimeout(() => this.renderGraph(), 300)
+      // 树种节点显示案例数（放大后才显示，避免小字号时挤在一起）
+      if (n.type === 'species' && s >= 0.8) {
+        const countText = n.count + ' 个案例'
+        ctx.font = '9px sans-serif'
+        const cw = ctx.measureText(countText).width
+        ctx.fillStyle = 'rgba(255,255,255,0.92)'
+        ctx.fillRect(x - cw / 2 - 3, y + r + 17, cw + 6, 13)
+        ctx.fillStyle = '#8a9c90'
+        ctx.fillText(countText, x, y + r + 18)
+      }
+    })
   },
 
   // 触摸交互
@@ -475,13 +487,22 @@ Page({
       const n = nodes[i]
       const nx = n._x * this._scale + this._offsetX
       const ny = n._y * this._scale + this._offsetY
-      const r = n.type === 'case' ? 18 : 13
+      let r = 13
+      if (n.type === 'center') r = 26
+      else if (n.type === 'case') r = 20
+      else if (n.type === 'species') r = speciesRadius(n.count) + 4
       const dist = Math.hypot(x - nx, y - ny)
       if (dist < r) {
         if (n.type === 'case') {
           const caseId = n.id.replace('case:', '')
           wx.navigateTo({ url: '/pages/case-detail/case-detail?id=' + caseId })
-        } else {
+        } else if (n.type === 'species') {
+          if (n.cases && n.cases.length) {
+            wx.navigateTo({ url: '/pages/case-list/case-list?treeSpecies=' + encodeURIComponent(n.name) })
+          } else {
+            wx.showToast({ title: '请点击具体树种查看案例', icon: 'none' })
+          }
+        } else if (n.type !== 'center') {
           // 点击非案例节点 -> 触发知识检索
           this.setData({ searchKeyword: n.name })
           this.onSearch()
@@ -512,7 +533,7 @@ Page({
 
       const kw = keyword.toLowerCase()
       const results = []
-      
+
       cases.forEach(c => {
         let score = 0
         const searchFields = [
@@ -523,7 +544,7 @@ Page({
         searchFields.forEach(f => {
           if (f && f.toLowerCase().includes(kw)) score += 1
         })
-        
+
         // 子表数据搜索
         const subArrays = [
           { arr: c.symptoms, fields: ['symptomName', 'symptomDesc'] },

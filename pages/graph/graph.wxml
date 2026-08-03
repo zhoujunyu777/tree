@@ -84,7 +84,8 @@
 
     <!-- 统计信息 -->
     <view class="graph-stats" wx:if="{{graphStats.nodeCount > 0}}">
-      <text class="stat-item">节点: {{graphStats.nodeCount}}</text>
+      <text class="stat-item" wx:if="{{graphType === 'global'}}">树种: {{graphStats.nodeCount}}</text>
+      <text class="stat-item" wx:else>节点: {{graphStats.nodeCount}}</text>
       <text class="stat-item">关系: {{graphStats.relationCount}}</text>
     </view>
 
@@ -92,7 +93,7 @@
     <view class="graph-empty" wx:if="{{graphStats.nodeCount === 0 && !loading}}">
       <text class="empty-icon">📊</text>
       <text class="empty-text">暂无图谱数据</text>
-      <text class="empty-hint" wx:if="{{graphType === 'global'}}">需先在管理端创建案例</text>
+      <text class="empty-hint" wx:if="{{graphType === 'global'}}">暂无案例数据，稍后再来看看</text>
       <text class="empty-hint" wx:else>请在上方选择案例</text>
     </view>
 
@@ -103,7 +104,8 @@
 
     <!-- 操作提示 -->
     <view class="graph-tip-bar">
-      <text>双指缩放 | 单指拖动 | 点击节点查看详情</text>
+      <text wx:if="{{graphType === 'global'}}">点击树种查看该树种全部案例 | 双指缩放</text>
+      <text wx:else>双指缩放 | 单指拖动 | 点击节点查看详情</text>
     </view>
   </view>
 </view>

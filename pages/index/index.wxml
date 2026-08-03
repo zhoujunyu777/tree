@@ -165,16 +165,5 @@
     </view>
   </view>
 
-  <!-- 管理入口 -->
-  <view class="admin-entry" bindtap="onGoAdmin">
-    <view class="admin-icon">
-      <view class="admin-paper-line admin-paper-line-one"></view>
-      <view class="admin-paper-line admin-paper-line-two"></view>
-      <view class="admin-paper-line admin-paper-line-three"></view>
-    </view>
-    <text class="admin-text">案例管理后台</text>
-    <text class="entry-arrow">›</text>
-  </view>
-
   <view class="page-bottom-space"></view>
 </view>

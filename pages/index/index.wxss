@@ -717,57 +717,6 @@ page {
   letter-spacing: 0.02em;
 }
 
-/* 管理入口 */
-.admin-entry {
-  display: flex;
-  align-items: center;
-  padding: 24rpx 25rpx;
-  color: #4e5e53;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1rpx solid rgba(45, 91, 65, 0.065);
-  border-radius: 22rpx;
-  box-shadow: 0 5rpx 20rpx rgba(35, 72, 51, 0.04);
-}
-
-.admin-entry:active {
-  background: #eef4eb;
-}
-
-.admin-icon {
-  position: relative;
-  width: 34rpx;
-  height: 38rpx;
-  margin-right: 15rpx;
-  border: 2rpx solid #6e8774;
-  border-radius: 7rpx;
-  box-sizing: border-box;
-}
-
-.admin-paper-line {
-  position: absolute;
-  left: 7rpx;
-  height: 2rpx;
-  border-radius: 2rpx;
-  background: #8aa08e;
-}
-
-.admin-paper-line-one { width: 16rpx; top: 9rpx; }
-.admin-paper-line-two { width: 18rpx; top: 17rpx; }
-.admin-paper-line-three { width: 12rpx; top: 25rpx; }
-
-.admin-text {
-  flex: 1;
-  font-size: 26rpx;
-  line-height: 1.35;
-  font-weight: 500;
-}
-
-.entry-arrow {
-  color: #9cad9f;
-  font-size: 32rpx;
-  line-height: 1;
-}
-
 .page-bottom-space {
   height: 48rpx;
 }

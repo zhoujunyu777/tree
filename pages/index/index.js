@@ -34,7 +34,7 @@ Page({
         stats: {
           totalCases: stats.totalCases || 0,
           totalSpecies: stats.totalSpecies || 0,
-          totalRegions: stats.totalRegions || 0
+          totalRegions: (stats.regionDistribution && stats.regionDistribution.length) || 0
         }
       })
     } catch (e) {
@@ -81,15 +81,5 @@ Page({
 
   onTapAllCases() {
     wx.switchTab({ url: '/pages/case-list/case-list' })
-  },
-
-  // 跳转到管理端
-  onGoAdmin() {
-    const token = wx.getStorageSync('admin_token')
-    if (token) {
-      wx.navigateTo({ url: '/pages/admin-case-list/admin-case-list' })
-    } else {
-      wx.navigateTo({ url: '/pages/admin-login/admin-login' })
-    }
   }
 })

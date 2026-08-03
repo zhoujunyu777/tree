@@ -40,7 +40,14 @@ Page({
     this.setData({ loading: true })
     try {
       const res = await api.getCaseDetail(this.data.caseId)
-      const vo = res
+      // 后端 CaseDetailVO 为嵌套结构：{ caseInfo, treeProfile, environment, symptoms, ... }
+      const vo = res.caseInfo || res
+      const images = (res.images || []).map(img => ({
+        ...img,
+        imageId: img.id,
+        imagePath: img.imagePath || '',
+        imageUrl: api.getImageViewUrl(img.imagePath)
+      }))
 
       this.setData({
         caseInfo: {
@@ -69,13 +76,13 @@ Page({
           graphNodeCount: vo.graphNodeCount,
           graphRelationCount: vo.graphRelationCount
         },
-        treeProfile: vo.treeProfile || null,
-        symptoms: vo.symptoms || [],
-        causes: vo.causes || [],
-        measures: vo.measures || [],
-        effects: vo.effects || [],
-        environments: vo.environments || [],
-        images: vo.images || [],
+        treeProfile: res.treeProfile || null,
+        symptoms: res.symptoms || [],
+        causes: res.causes || [],
+        measures: res.measures || [],
+        effects: res.effects || [],
+        environments: res.environments || [],
+        images: images,
         loading: false
       })
     } catch (e) {
@@ -90,7 +97,7 @@ Page({
 
   onPreviewImage(e) {
     const url = e.currentTarget.dataset.url
-    const urls = this.data.images.map(img => api.getImageViewUrl(img.imagePath || img.imageUrl))
+    const urls = this.data.images.map(img => img.imageUrl || api.getImageViewUrl(img.imagePath))
     wx.previewImage({ current: url, urls })
   },
 

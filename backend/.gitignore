@@ -10,6 +10,9 @@ target/
 # H2 Database
 data/
 
+# 运行时上传的图片
+uploads/
+
 # Logs
 logs/
 *.log

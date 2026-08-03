@@ -3,11 +3,7 @@
     "pages/index/index",
     "pages/case-list/case-list",
     "pages/case-detail/case-detail",
-    "pages/graph/graph",
-    "pages/admin-login/admin-login",
-    "pages/admin-case-list/admin-case-list",
-    "pages/admin-case-edit/admin-case-edit",
-    "pages/admin-assist/admin-assist"
+    "pages/graph/graph"
   ],
   "window": {
     "backgroundTextStyle": "light",
