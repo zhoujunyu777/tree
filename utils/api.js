@@ -22,7 +22,7 @@ function request(options) {
             if (data.code === 200 || data.code === 0) {
               resolve(data.data !== undefined ? data.data : data)
             } else {
-              wx.showToast({ title: data.message || '请求失败', icon: 'none' })
+              wx.showToast({ title: data.message || data.msg || '请求失败', icon: 'none' })
               reject(data)
             }
           } else {
@@ -56,7 +56,7 @@ function getCaseList(params = {}) {
   return request({
     url: '/cases',
     data: {
-      page: params.page || 1,
+      current: params.page || params.current || 1,
       size: params.size || config.pageSize,
       keyword: params.keyword || '',
       treeSpecies: params.treeSpecies || '',
@@ -305,6 +305,76 @@ function getGlobalGraph() {
   return request({ url: '/graph/global' })
 }
 
+// ==================== AI诊断与养护跟踪 ====================
+
+function getAiStatus() {
+  return request({ url: '/ai/status' })
+}
+
+function diagnoseTreeText(data) {
+  return request({
+    url: '/ai/diagnosis/text',
+    method: 'POST',
+    data: data
+  })
+}
+
+function diagnoseTreeImage(filePath, fields = {}) {
+  return new Promise((resolve, reject) => {
+    wx.uploadFile({
+      url: config.apiBaseUrl + '/ai/diagnosis',
+      filePath: filePath,
+      name: 'image',
+      formData: fields,
+      success(res) {
+        try {
+          const body = JSON.parse(res.data)
+          if (res.statusCode === 200 && (body.code === 200 || body.code === 0)) {
+            resolve(body.data)
+          } else {
+            wx.showToast({ title: body.message || body.msg || '诊断失败', icon: 'none' })
+            reject(body)
+          }
+        } catch (e) {
+          reject(e)
+        }
+      },
+      fail(err) {
+        wx.showToast({ title: '图片上传失败', icon: 'none' })
+        reject(err)
+      }
+    })
+  })
+}
+
+function askKnowledge(question, treeSpecies = '', limit = 3) {
+  return request({
+    url: '/assistant/ask',
+    method: 'POST',
+    data: { question, treeSpecies, limit }
+  })
+}
+
+function getMonitoringTrend(caseId) {
+  return request({ url: '/cases/' + caseId + '/monitoring' })
+}
+
+function getAdminMonitoringRecords(caseId) {
+  return request({
+    url: '/admin/cases/' + caseId + '/monitoring-records',
+    header: getAuthHeader()
+  })
+}
+
+function createMonitoringRecord(caseId, data) {
+  return request({
+    url: '/admin/cases/' + caseId + '/monitoring-records',
+    method: 'POST',
+    data: data,
+    header: getAuthHeader()
+  })
+}
+
 // ==================== AI 辅助抽取 ====================
 
 /**
@@ -458,6 +528,13 @@ module.exports = {
   batchSyncToGraph,
   getCaseGraph,
   getGlobalGraph,
+  getAiStatus,
+  diagnoseTreeText,
+  diagnoseTreeImage,
+  askKnowledge,
+  getMonitoringTrend,
+  getAdminMonitoringRecords,
+  createMonitoringRecord,
   assistExtract,
   assistExtractFile,
   downloadImportTemplate,

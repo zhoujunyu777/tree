@@ -173,6 +173,29 @@ CREATE TABLE IF NOT EXISTS case_entity_relation (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- tree_monitoring_record: 古树巡查与养护跟踪记录
+CREATE TABLE IF NOT EXISTS tree_monitoring_record (
+  record_id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  case_id BIGINT NOT NULL,
+  observed_at TIMESTAMP NOT NULL,
+  health_score INT,
+  growth_status VARCHAR(100),
+  crown_condition VARCHAR(500),
+  soil_condition VARCHAR(500),
+  pest_condition VARCHAR(500),
+  moisture_level VARCHAR(100),
+  risk_level VARCHAR(50),
+  action_taken TEXT,
+  next_inspection_at TIMESTAMP NULL,
+  operator_name VARCHAR(100),
+  image_paths TEXT,
+  notes TEXT,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_monitoring_case_time
+ON tree_monitoring_record(case_id, observed_at);
+
 -- 插入示例数据：一棵古树的养护案例
 INSERT INTO case_info (case_code, case_name, tree_species, tree_variety, tree_category, region, specific_location, site_type, source_type, summary, health_status, weakness_level, weakness_level_basis, diagnosis_desc, effect_desc, effect_level, data_status)
 SELECT 'CASE-2025-001', '北京中山公园千年古柏复壮案例', '侧柏', '古侧柏', '古树名木', '华北地区', '北京市东城区中山公园', '城市公园', '养护档案', '该古柏树龄约1000年，因土壤板结、根系受损、病虫害等原因出现枝叶稀疏、顶梢枯萎等症状。通过土壤改良、根系复壮、病虫害防治等综合措施，树木健康状况明显改善。', '已恢复', 3, '枝叶稀疏、顶梢枯萎、土壤板结严重', '土壤板结导致根系呼吸受阻，白蚁危害加速衰弱', '经过两年综合养护，新梢生长量增加40%，叶色恢复正常', '显著改善', 'reviewed'
@@ -237,3 +260,43 @@ INSERT INTO case_effect (case_id, effect_type, effect_desc, effect_level, observ
 SELECT c.case_id, '生长恢复', '新梢年生长量从养护前的15cm增至25cm，叶色由黄转绿', '显著改善', '养护后18个月', '生长恢复'
 FROM case_info c WHERE c.case_code = 'CASE-2025-001'
 AND NOT EXISTS (SELECT 1 FROM case_effect WHERE case_id = (SELECT case_id FROM case_info WHERE case_code = 'CASE-2025-001'));
+
+-- 示例巡查记录：用于演示健康分数趋势与养护闭环
+INSERT INTO tree_monitoring_record
+  (case_id, observed_at, health_score, growth_status, crown_condition, soil_condition,
+   pest_condition, moisture_level, risk_level, action_taken, next_inspection_at, operator_name, notes)
+SELECT c.case_id, TIMESTAMP '2024-03-15 09:30:00', 52, '树势衰弱', '枝叶稀疏，顶部存在枯梢',
+       '根系区土壤板结', '树干基部发现白蚁活动痕迹', '偏低', '高',
+       '完成根系区松土换土，布设白蚁监测诱杀装置', TIMESTAMP '2024-04-15 09:30:00', '示范巡查员',
+       '首次综合巡查，建立健康基线'
+FROM case_info c WHERE c.case_code = 'CASE-2025-001'
+AND NOT EXISTS (
+  SELECT 1 FROM tree_monitoring_record r
+  WHERE r.case_id = c.case_id AND r.observed_at = TIMESTAMP '2024-03-15 09:30:00'
+);
+
+INSERT INTO tree_monitoring_record
+  (case_id, observed_at, health_score, growth_status, crown_condition, soil_condition,
+   pest_condition, moisture_level, risk_level, action_taken, next_inspection_at, operator_name, notes)
+SELECT c.case_id, TIMESTAMP '2024-09-15 09:30:00', 68, '缓慢恢复', '新梢数量增加，枯梢未继续扩展',
+       '表层土壤疏松，透气性改善', '诱杀装置有少量白蚁活动', '适宜', '中',
+       '更换诱饵并补充有机覆盖物', TIMESTAMP '2025-03-15 09:30:00', '示范巡查员',
+       '养护半年复查'
+FROM case_info c WHERE c.case_code = 'CASE-2025-001'
+AND NOT EXISTS (
+  SELECT 1 FROM tree_monitoring_record r
+  WHERE r.case_id = c.case_id AND r.observed_at = TIMESTAMP '2024-09-15 09:30:00'
+);
+
+INSERT INTO tree_monitoring_record
+  (case_id, observed_at, health_score, growth_status, crown_condition, soil_condition,
+   pest_condition, moisture_level, risk_level, action_taken, next_inspection_at, operator_name, notes)
+SELECT c.case_id, TIMESTAMP '2025-03-15 09:30:00', 82, '恢复良好', '新梢生长稳定，叶色恢复正常',
+       '土壤结构稳定', '未发现新的白蚁危害', '适宜', '低',
+       '转入季度常规监测', TIMESTAMP '2025-06-15 09:30:00', '示范巡查员',
+       '养护一年复查，健康分数持续提升'
+FROM case_info c WHERE c.case_code = 'CASE-2025-001'
+AND NOT EXISTS (
+  SELECT 1 FROM tree_monitoring_record r
+  WHERE r.case_id = c.case_id AND r.observed_at = TIMESTAMP '2025-03-15 09:30:00'
+);

@@ -47,7 +47,7 @@ spring:
 # 本地上传目录（相对路径相对进程工作目录，一般为项目根）
 file:
   upload:
-    dir: ./uploads
+    dir: ${FILE_UPLOAD_DIR:./uploads}
 
 # MyBatis Plus（无 Mapper 时可正常启动；新增实体后使用下方 type-aliases）
 mybatis-plus:
@@ -55,7 +55,7 @@ mybatis-plus:
   type-aliases-package: com.ancienttree.platform.entity
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
   global-config:
     db-config:
       id-type: AUTO
@@ -80,6 +80,8 @@ siliconflow:
   api-key: ${SILICONFLOW_API_KEY:}
   api-url: https://api.siliconflow.cn/v1/chat/completions
   model: deepseek-ai/DeepSeek-V3.2
+  vision-model: ${SILICONFLOW_VISION_MODEL:Qwen/Qwen2.5-VL-72B-Instruct}
+  diagnosis-fallback-enabled: ${AI_DIAGNOSIS_FALLBACK_ENABLED:true}
 
 ocr:
   enabled: false
@@ -88,7 +90,7 @@ ocr:
 logging:
   level:
     root: INFO
-    com.ancienttree.platform: DEBUG
+    com.ancienttree.platform: INFO
     com.baomidou.mybatisplus: INFO
   pattern:
     console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'

@@ -8,8 +8,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
-import org.springframework.data.neo4j.core.Neo4jClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,7 +20,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/graph")
 @Tag(name = "案例图谱", description = "基于 Neo4j 的案例知识图谱查询接口")
-@ConditionalOnBean(Neo4jClient.class)
 public class GraphController {
 
     private final GraphService graphService;
@@ -64,7 +61,7 @@ public class GraphController {
         return Result.success(graphService.getGlobalGraph(limit, keyword, nodeType));
     }
 
-    @GetMapping("/search-cases")
+    @GetMapping({"/search-cases", "/knowledge-search"})
     @Operation(
             summary = "案例知识检索",
             description = "基于知识图谱实体匹配返回相关案例，支持树种、症状、原因、环境因素、措施和效果等知识维度。",
