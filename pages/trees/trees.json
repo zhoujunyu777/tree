@@ -1,5 +1,9 @@
 {
+  "navigationStyle": "custom",
   "navigationBarTitleText": "古树资源",
   "enablePullDownRefresh": true,
-  "backgroundColor": "#f2f5f0"
+  "backgroundColor": "#f2f5f0",
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar"
+  }
 }

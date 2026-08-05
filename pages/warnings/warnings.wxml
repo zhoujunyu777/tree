@@ -1,4 +1,5 @@
 <!-- pages/warnings/warnings.wxml -->
+<custom-navbar title="预警中心" show-back="{{false}}"></custom-navbar>
 <view class="container">
   <!-- 统计卡片 -->
   <view class="warn-stats">

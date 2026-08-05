@@ -1,16 +1,30 @@
 <!-- pages/trees/trees.wxml -->
+<custom-navbar title="古树资源" show-back="{{false}}"></custom-navbar>
 <view class="container">
   <!-- 顶部统计 -->
   <view class="tree-stats">
-    <view class="tree-stat-item">
+    <view class="tree-stat-item tree-stat-total">
+      <view class="tree-stat-emblem emblem-tree">
+        <view class="emblem-tree-crown"></view>
+        <view class="emblem-tree-trunk"></view>
+      </view>
       <text class="tree-stat-num">{{stats.totalTrees}}</text>
       <text class="tree-stat-label">收录古树</text>
     </view>
-    <view class="tree-stat-item">
+    <view class="tree-stat-item tree-stat-species">
+      <view class="tree-stat-emblem emblem-leaf">
+        <view class="emblem-leaf-shape"></view>
+        <view class="emblem-leaf-vein"></view>
+      </view>
       <text class="tree-stat-num">{{stats.speciesCount}}</text>
       <text class="tree-stat-label">古树种类</text>
     </view>
-    <view class="tree-stat-item">
+    <view class="tree-stat-item tree-stat-level">
+      <view class="tree-stat-emblem emblem-rings">
+        <view class="emblem-ring ring-outer"></view>
+        <view class="emblem-ring ring-inner"></view>
+        <view class="emblem-ring-heart"></view>
+      </view>
       <text class="tree-stat-num">{{stats.firstLevelTrees}}</text>
       <text class="tree-stat-label">一级古树</text>
     </view>

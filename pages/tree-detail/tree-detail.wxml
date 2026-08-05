@@ -1,4 +1,5 @@
 <!-- pages/tree-detail/tree-detail.wxml -->
+<custom-navbar title="古树详情"></custom-navbar>
 <view wx:if="{{!loading && tree}}">
   <!-- 头部 -->
   <view class="detail-header">

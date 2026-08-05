@@ -1,3 +1,7 @@
 {
-  "navigationBarTitleText": "预警详情"
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "预警详情",
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar"
+  }
 }

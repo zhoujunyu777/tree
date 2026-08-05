@@ -1,4 +1,5 @@
 <!-- pages/risk-sim/risk-sim.wxml -->
+<custom-navbar title="风险评估"></custom-navbar>
 <view class="container">
   <!-- 说明 -->
   <view class="intro-card">

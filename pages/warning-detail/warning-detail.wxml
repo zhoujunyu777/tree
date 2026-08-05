@@ -1,4 +1,5 @@
 <!-- pages/warning-detail/warning-detail.wxml -->
+<custom-navbar title="预警详情"></custom-navbar>
 <view wx:if="{{!loading && warning}}">
   <!-- 头部 -->
   <view class="detail-header">

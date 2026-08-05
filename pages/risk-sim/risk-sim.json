@@ -1,3 +1,7 @@
 {
-  "navigationBarTitleText": "风险评估"
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "风险评估",
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar"
+  }
 }
