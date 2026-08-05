@@ -1,0 +1,106 @@
+:host {
+  display: block;
+}
+
+.navbar-shell {
+  position: relative;
+  z-index: 30;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 5%, rgba(164, 198, 157, 0.18), transparent 30%),
+    linear-gradient(145deg, #143628 0%, #1f4e38 58%, #356a4d 100%);
+  border-radius: 0 0 28rpx 28rpx;
+  box-shadow: 0 9rpx 25rpx rgba(20, 54, 40, 0.12);
+}
+
+.navbar-shell.navbar-immersive {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.navbar-safe {
+  position: relative;
+  z-index: 3;
+  box-sizing: content-box;
+}
+
+.navbar-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 190rpx;
+  box-sizing: border-box;
+}
+
+.navbar-title {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.97);
+  font-size: 29rpx;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 3rpx 12rpx rgba(5, 24, 15, 0.2);
+}
+
+.navbar-back {
+  position: absolute;
+  left: 24rpx;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.navbar-back:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-back-arrow {
+  width: 18rpx;
+  height: 18rpx;
+  border-left: 4rpx solid rgba(255, 255, 255, 0.92);
+  border-bottom: 4rpx solid rgba(255, 255, 255, 0.92);
+  transform: rotate(45deg);
+}
+
+.navbar-glow {
+  position: absolute;
+  width: 180rpx;
+  height: 180rpx;
+  left: -90rpx;
+  bottom: -120rpx;
+  border-radius: 50%;
+  background: rgba(171, 204, 163, 0.1);
+}
+
+.navbar-rings {
+  position: absolute;
+  right: 125rpx;
+  bottom: -65rpx;
+  width: 130rpx;
+  height: 100rpx;
+  opacity: 0.18;
+}
+
+.navbar-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 2rpx solid #dcc38e;
+  border-radius: 48% 52% 45% 55%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+}
+
+.navbar-ring-outer { width: 120rpx; height: 84rpx; }
+.navbar-ring-inner { width: 72rpx; height: 48rpx; transform: translate(-50%, -50%) rotate(8deg); }

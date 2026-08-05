@@ -1,0 +1,105 @@
+.nature-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 124rpx;
+  height: 124rpx;
+}
+
+.ring-scale,
+.ring-stage {
+  position: relative;
+  width: 96rpx;
+  height: 96rpx;
+}
+
+.ring-stage {
+  animation: growth-ring-spin 1.8s cubic-bezier(0.55, 0.12, 0.35, 0.88) infinite;
+}
+
+.growth-ring {
+  position: absolute;
+  box-sizing: border-box;
+  border-style: solid;
+  border-radius: 48% 53% 47% 52%;
+}
+
+.growth-ring--outer {
+  top: 7rpx;
+  right: 5rpx;
+  bottom: 6rpx;
+  left: 8rpx;
+  border-width: 4rpx 2rpx 3rpx 4rpx;
+  border-color: #75987c #d5e2d1 #9db79f #4f7c5d;
+  transform: rotate(14deg);
+}
+
+.growth-ring--middle {
+  top: 20rpx;
+  right: 18rpx;
+  bottom: 19rpx;
+  left: 21rpx;
+  border-width: 3rpx 4rpx 2rpx 3rpx;
+  border-color: #b8ccb5 #628b6b #dbe6d8 #88a98d;
+  transform: rotate(-19deg);
+}
+
+.growth-ring--inner {
+  top: 33rpx;
+  right: 31rpx;
+  bottom: 32rpx;
+  left: 34rpx;
+  border-width: 3rpx 2rpx 3rpx 2rpx;
+  border-color: #6f9477 #c4d6c1 #527c5e #a7bea8;
+  transform: rotate(27deg);
+}
+
+.tree-heart {
+  position: absolute;
+  left: 45rpx;
+  top: 44rpx;
+  width: 8rpx;
+  height: 8rpx;
+  background: #b3915b;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5rpx rgba(179, 145, 91, 0.1);
+}
+
+.orbit-leaf {
+  position: absolute;
+  right: 1rpx;
+  top: 8rpx;
+  width: 22rpx;
+  height: 13rpx;
+  overflow: hidden;
+  background: linear-gradient(135deg, #8fb096, #416f50);
+  border-radius: 100% 0 100% 0;
+  box-shadow: 0 3rpx 8rpx rgba(49, 95, 69, 0.2);
+  transform: rotate(19deg);
+}
+
+.leaf-vein {
+  position: absolute;
+  left: 3rpx;
+  top: 7rpx;
+  width: 18rpx;
+  height: 2rpx;
+  background: rgba(244, 248, 242, 0.7);
+  transform: rotate(-25deg);
+  transform-origin: left center;
+}
+
+.nature-loader--compact {
+  width: 68rpx;
+  height: 52rpx;
+}
+
+.nature-loader--compact .ring-scale {
+  transform: scale(0.56);
+}
+
+@keyframes growth-ring-spin {
+  0% { transform: rotate(0deg); }
+  72% { transform: rotate(300deg); }
+  100% { transform: rotate(360deg); }
+}

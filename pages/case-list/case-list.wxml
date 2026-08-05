@@ -1,4 +1,5 @@
 <!-- pages/case-list/case-list.wxml -->
+<custom-navbar title="案例列表" show-back="{{false}}"></custom-navbar>
 <view class="container">
   <!-- 搜索栏 -->
   <view class="search-bar">
@@ -48,12 +49,12 @@
         <text class="case-code">{{item.caseCode || ''}}</text>
       </view>
       <view class="case-meta">
-        <text class="meta-item">🌳 {{item.treeSpecies || '未知'}}</text>
-        <text class="meta-item">📍 {{item.region || '未知地区'}}</text>
+        <view class="meta-item"><view class="meta-icon meta-leaf"></view><text>{{item.treeSpecies || '未知'}}</text></view>
+        <view class="meta-item"><view class="meta-icon meta-pin"></view><text>{{item.region || '未知地区'}}</text></view>
       </view>
       <view class="case-meta">
-        <text class="meta-item" wx:if="{{item.treeCategory}}">📂 {{item.treeCategory}}</text>
-        <text class="meta-item" wx:if="{{item.healthStatus}}">💚 {{item.healthStatus}}</text>
+        <view class="meta-item" wx:if="{{item.treeCategory}}"><view class="meta-icon meta-layer"></view><text>{{item.treeCategory}}</text></view>
+        <view class="meta-item" wx:if="{{item.healthStatus}}"><view class="meta-icon meta-heart"></view><text>{{item.healthStatus}}</text></view>
       </view>
       <view class="case-summary" wx:if="{{item.summary}}">
         <text>{{item.summary}}</text>
@@ -63,13 +64,19 @@
 
   <!-- 空状态 -->
   <view class="empty-state" wx:if="{{cases.length === 0 && !loading}}">
-    <image src="/images/placeholder.png" mode="aspectFit"></image>
+    <view class="nature-empty-mark">
+      <view class="empty-crown empty-crown-left"></view>
+      <view class="empty-crown empty-crown-main"></view>
+      <view class="empty-crown empty-crown-right"></view>
+      <view class="empty-trunk"></view>
+      <view class="empty-ground"></view>
+    </view>
     <text>暂无匹配的案例</text>
   </view>
 
   <!-- 加载更多 -->
   <view class="load-more" wx:if="{{hasMore}}">
-    <text wx:if="{{loading}}">加载中...</text>
+    <nature-loader wx:if="{{loading}}" compact="{{true}}"></nature-loader>
     <text wx:else bindtap="loadMore">上拉加载更多</text>
   </view>
   <view class="load-more" wx:if="{{!hasMore && cases.length > 0}}">

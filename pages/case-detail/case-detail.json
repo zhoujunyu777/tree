@@ -1,3 +1,7 @@
 {
-  "navigationBarTitleText": "案例详情"
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "案例详情",
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar"
+  }
 }

@@ -1,1 +1,7 @@
-{"navigationBarTitleText":"AI辅助抽取"}
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "AI辅助抽取",
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar"
+  }
+}

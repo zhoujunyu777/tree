@@ -1,4 +1,5 @@
 <!-- pages/case-detail/case-detail.wxml -->
+<custom-navbar title="案例详情"></custom-navbar>
 <view wx:if="{{!loading && caseInfo}}">
   <!-- 头部信息 -->
   <view class="detail-header">
@@ -229,7 +230,7 @@
 
   <!-- 知识图谱入口 -->
   <view class="graph-entry" wx:if="{{caseInfo.graphSyncStatus === 1}}" bindtap="onViewGraph">
-    <text>📊 查看案例知识图谱</text>
+    <view class="graph-entry-label"><view class="graph-entry-icon"><view class="graph-entry-node node-a"></view><view class="graph-entry-node node-b"></view><view class="graph-entry-node node-c"></view></view><text>查看案例知识图谱</text></view>
     <text class="entry-arrow">></text>
   </view>
 

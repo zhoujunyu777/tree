@@ -1,0 +1,17 @@
+<view
+  class="nature-loader {{compact ? 'nature-loader--compact' : ''}}"
+  aria-role="progressbar"
+  aria-label="加载中"
+>
+  <view class="ring-scale">
+    <view class="ring-stage">
+      <view class="growth-ring growth-ring--outer"></view>
+      <view class="growth-ring growth-ring--middle"></view>
+      <view class="growth-ring growth-ring--inner"></view>
+      <view class="tree-heart"></view>
+      <view class="orbit-leaf">
+        <view class="leaf-vein"></view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,4 +1,5 @@
 <!-- pages/admin-case-edit/admin-case-edit.wxml -->
+<custom-navbar title="编辑案例"></custom-navbar>
 <view class="container">
   <view class="page-title">{{isEdit ? '编辑案例' : '新增案例'}}</view>
 

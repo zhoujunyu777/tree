@@ -1,5 +1,7 @@
 <!-- pages/graph/graph.wxml -->
-<view class="container">
+<view class="graph-page">
+  <custom-navbar title="知识图谱" show-back="{{false}}"></custom-navbar>
+  <view class="container">
   <!-- 图谱类型切换 -->
   <view class="graph-switch">
     <view 
@@ -90,7 +92,15 @@
 
     <!-- 空状态 -->
     <view class="graph-empty" wx:if="{{graphStats.nodeCount === 0 && !loading}}">
-      <text class="empty-icon">📊</text>
+      <view class="empty-graph-icon">
+        <view class="empty-graph-line line-one"></view>
+        <view class="empty-graph-line line-two"></view>
+        <view class="empty-graph-line line-three"></view>
+        <view class="empty-graph-node graph-node-one"></view>
+        <view class="empty-graph-node graph-node-two"></view>
+        <view class="empty-graph-node graph-node-three"></view>
+        <view class="empty-graph-node graph-node-four"></view>
+      </view>
       <text class="empty-text">暂无图谱数据</text>
       <text class="empty-hint" wx:if="{{graphType === 'global'}}">需先在管理端创建案例</text>
       <text class="empty-hint" wx:else>请在上方选择案例</text>
@@ -98,12 +108,13 @@
 
     <!-- 加载中 -->
     <view class="graph-loading" wx:if="{{loading}}">
-      <text>加载中...</text>
+      <nature-loader></nature-loader>
     </view>
 
     <!-- 操作提示 -->
     <view class="graph-tip-bar">
       <text>双指缩放 | 单指拖动 | 点击节点查看详情</text>
     </view>
+  </view>
   </view>
 </view>

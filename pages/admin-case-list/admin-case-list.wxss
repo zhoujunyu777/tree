@@ -1,144 +1,36 @@
-/* pages/admin-case-list/admin-case-list.wxss - 高级感重设计 */
-.admin-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24rpx;
-}
+/* pages/admin-case-list/admin-case-list.wxss - 自然清新管理列表 */
 
-.toolbar-title {
-  font-size: 34rpx;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
+page { background: #f2f5f0; }
 
-.toolbar-right {
-  display: flex;
-  gap: 16rpx;
-}
+.admin-toolbar { margin-bottom: 24rpx; }
+.toolbar-left { display: flex; align-items: center; margin-bottom: 18rpx; }
+.toolbar-left::before { content: ''; width: 7rpx; height: 31rpx; margin-right: 13rpx; border-radius: 7rpx; background: linear-gradient(180deg, var(--primary), #9db794); }
+.toolbar-title { color: var(--text); font-size: 34rpx; line-height: 1.35; font-weight: 700; }
+.toolbar-right { display: flex; flex-wrap: wrap; margin: -6rpx; }
+.toolbar-btn { margin: 6rpx; padding: 13rpx 19rpx; color: var(--primary); font-size: 24rpx; line-height: 1.2; font-weight: 600; background: var(--primary-ghost); border: 1rpx solid #d8e5d5; border-radius: 15rpx; }
+.toolbar-btn:last-child { color: #ffffff; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-color: transparent; box-shadow: 0 6rpx 15rpx rgba(40,91,64,0.16); }
 
-.toolbar-btn {
-  font-size: 26rpx;
-  color: var(--primary);
-  padding: 10rpx 20rpx;
-  background: var(--primary-ghost);
-  border-radius: var(--radius-sm);
-  font-weight: 500;
-}
+.search-bar { margin-bottom: 18rpx; }
+.filter-btn { margin-left: 10rpx; padding: 15rpx 15rpx; color: var(--text-light); font-size: 24rpx; line-height: 1.2; background: #f3f6f1; border-radius: 15rpx; }
+.filter-dropdown { display: flex; flex-wrap: wrap; margin-bottom: 20rpx; padding: 13rpx; background: rgba(255,255,255,0.95); border: 1rpx solid rgba(45,91,65,0.08); border-radius: 20rpx; box-shadow: var(--shadow-sm); }
+.filter-option { margin: 4rpx; padding: 12rpx 21rpx; color: var(--text-light); font-size: 23rpx; border-radius: 13rpx; }
+.filter-option.active { color: #ffffff; font-weight: 600; background: linear-gradient(135deg,var(--primary),var(--primary-light)); }
 
-.filter-btn {
-  font-size: 26rpx;
-  color: var(--text-light);
-  margin-left: 16rpx;
-  padding: 10rpx 16rpx;
-  background: var(--bg-warm);
-  border-radius: var(--radius-sm);
-}
-
-.filter-dropdown {
-  background: var(--white);
-  border-radius: var(--radius-md);
-  padding: 12rpx 16rpx;
-  margin-bottom: 20rpx;
-  box-shadow: var(--shadow-sm);
-  border: 1rpx solid var(--border-light);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12rpx;
-}
-
-.filter-option {
-  padding: 12rpx 24rpx;
-  border-radius: var(--radius-sm);
-  font-size: 24rpx;
-  color: var(--text-light);
-}
-
-.filter-option.active {
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  color: white;
-  font-weight: 500;
-}
-
-.admin-case-card {
-  background: var(--white);
-  border-radius: var(--radius-lg);
-  padding: 28rpx;
-  margin-bottom: 20rpx;
-  box-shadow: var(--shadow-md);
-  border: 1rpx solid var(--border-light);
-}
-
-.admin-case-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 14rpx;
-}
-
-.admin-case-header .case-name {
-  font-size: 30rpx;
-  font-weight: 600;
-  flex: 1;
-  line-height: 1.4;
-}
-
-.admin-case-meta {
-  display: flex;
-  gap: 24rpx;
-  font-size: 24rpx;
-  color: var(--text-light);
-  margin-bottom: 10rpx;
-}
-
-.admin-case-code {
-  font-size: 22rpx;
-  color: var(--text-faint);
-  margin-bottom: 20rpx;
-  letter-spacing: 0.05em;
-}
-
-.admin-case-actions {
-  display: flex;
-  gap: 12rpx;
-  padding-top: 20rpx;
-  border-top: 1rpx solid var(--border-light);
-}
-
-.action-btn {
-  font-size: 24rpx;
-  padding: 10rpx 22rpx;
-  border-radius: var(--radius-sm);
-  font-weight: 500;
-}
-
-.action-btn.edit {
-  color: var(--primary);
-  background: var(--primary-ghost);
-}
-
-.action-btn.sync {
-  color: #4a7cb5;
-  background: #eef4fa;
-}
-
-.action-btn.approve {
-  color: var(--success);
-  background: #e8f0f5;
-}
-
-.action-btn.delete {
-  color: var(--danger);
-  background: #fdeaea;
-}
-
-.logout-section {
-  padding: 48rpx 0;
-  text-align: center;
-}
-
-.logout-btn {
-  font-size: 28rpx;
-  color: var(--danger);
-  font-weight: 500;
-}
+.admin-case-card { position: relative; margin-bottom: 18rpx; padding: 27rpx; overflow: hidden; background: rgba(255,255,255,0.96); border: 1rpx solid rgba(45,91,65,0.07); border-radius: 25rpx; box-shadow: var(--shadow-md); }
+.admin-case-card::before { content: ''; position: absolute; left: 0; top: 26rpx; width: 6rpx; height: 50rpx; border-radius: 0 6rpx 6rpx 0; background: linear-gradient(180deg,var(--primary-light),#aec3a4); }
+.admin-case-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14rpx; }
+.admin-case-header .case-name { flex: 1; color: var(--text); font-size: 29rpx; line-height: 1.4; font-weight: 650; }
+.admin-case-meta { display: flex; flex-wrap: wrap; margin-bottom: 9rpx; color: var(--text-light); font-size: 23rpx; }
+.admin-case-meta text { position: relative; margin-right: 25rpx; padding-left: 17rpx; }
+.admin-case-meta text::before { content: ''; position: absolute; left: 0; top: 10rpx; width: 7rpx; height: 7rpx; border-radius: 50%; background: #86a28a; }
+.admin-case-code { margin-bottom: 18rpx; color: var(--text-faint); font-size: 21rpx; letter-spacing: 0.04em; }
+.admin-case-actions { display: flex; flex-wrap: wrap; margin: -5rpx; padding-top: 18rpx; border-top: 1rpx solid var(--border-light); }
+.action-btn { margin: 5rpx; padding: 10rpx 18rpx; font-size: 23rpx; line-height: 1.25; font-weight: 550; border-radius: 12rpx; }
+.action-btn.edit { color: var(--primary); background: var(--primary-ghost); }
+.action-btn.sync { color: #477d78; background: #e9f3f1; }
+.action-btn.approve { color: var(--success); background: #eaf3e8; }
+.action-btn.delete { color: var(--danger); background: #faecea; }
+.empty-state { margin-top: 20rpx; background: rgba(255,255,255,0.75); border: 1rpx dashed var(--border); border-radius: 27rpx; }
+.empty-state .empty-action { margin-top: 10rpx; color: var(--primary); font-size: 23rpx; }
+.logout-section { padding: 48rpx 0; text-align: center; }
+.logout-btn { padding: 14rpx 24rpx; color: var(--danger); font-size: 26rpx; font-weight: 500; background: #faecea; border-radius: 16rpx; }

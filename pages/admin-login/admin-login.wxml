@@ -1,7 +1,17 @@
 <!-- pages/admin-login/admin-login.wxml -->
-<view class="login-container">
+<view class="login-page">
+  <custom-navbar title="管理登录" immersive="{{true}}"></custom-navbar>
+  <view class="login-container">
   <view class="login-header">
-    <text class="login-icon">🌳</text>
+    <view class="login-icon">
+      <view class="login-halo halo-outer"></view>
+      <view class="login-halo halo-inner"></view>
+      <view class="login-crown crown-one"></view>
+      <view class="login-crown crown-two"></view>
+      <view class="login-crown crown-three"></view>
+      <view class="login-trunk"></view>
+      <view class="login-ground"></view>
+    </view>
     <text class="login-title">名木古树案例库</text>
     <text class="login-subtitle">管理后台</text>
   </view>
@@ -38,7 +48,8 @@
 
     <view class="login-hint">
       <text>默认账户：admin / admin123</text>
-      <text style="margin-top:8rpx">正式环境请及时修改密码</text>
+      <text class="login-hint-secondary">正式环境请及时修改密码</text>
     </view>
+  </view>
   </view>
 </view>

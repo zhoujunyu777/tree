@@ -1,0 +1,15 @@
+<view class="navbar-shell {{immersive ? 'navbar-immersive' : ''}}">
+  <view class="navbar-glow"></view>
+  <view class="navbar-rings">
+    <view class="navbar-ring navbar-ring-outer"></view>
+    <view class="navbar-ring navbar-ring-inner"></view>
+  </view>
+  <view class="navbar-safe" style="padding-top: {{statusBarHeight}}px;">
+    <view class="navbar-inner" style="height: {{navBarHeight}}px;">
+      <view class="navbar-back" wx:if="{{showBack}}" bindtap="onBack">
+        <view class="navbar-back-arrow"></view>
+      </view>
+      <text class="navbar-title">{{title}}</text>
+    </view>
+  </view>
+</view>

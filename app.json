@@ -11,15 +11,15 @@
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#1a3a5c",
+    "navigationBarBackgroundColor": "#173d2b",
     "navigationBarTitleText": "名木古树案例库",
     "navigationBarTextStyle": "white"
   },
   "tabBar": {
     "color": "#999999",
-    "selectedColor": "#2d6a4f",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "black",
+    "selectedColor": "#2f6b4a",
+    "backgroundColor": "#fbfcfa",
+    "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/index/index",

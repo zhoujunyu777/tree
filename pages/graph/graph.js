@@ -3,14 +3,14 @@ const api = require('../../utils/api')
 
 // 节点配色
 const COLORS = {
-  case: '#1a3a5c',
-  species: '#2d6a4f',
-  symptom: '#d4843a',
-  cause: '#c9514a',
-  measure: '#3a7aac',
-  effect: '#5a9a6a',
-  environment: '#8a6d3b',
-  search: '#c9a96a'
+  case: '#285b40',
+  species: '#6f9b78',
+  symptom: '#c99945',
+  cause: '#b95f55',
+  measure: '#4f8680',
+  effect: '#82a66f',
+  environment: '#947a55',
+  search: '#c3a66e'
 }
 
 const LABELS = {

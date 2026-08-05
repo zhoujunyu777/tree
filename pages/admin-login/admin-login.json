@@ -1,1 +1,7 @@
-{"navigationBarTitleText":"管理登录"}
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "管理登录",
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar"
+  }
+}

@@ -1,4 +1,5 @@
 <!-- pages/admin-case-list/admin-case-list.wxml -->
+<custom-navbar title="案例管理"></custom-navbar>
 <view class="container">
   <!-- 顶部操作栏 -->
   <view class="admin-toolbar">
@@ -6,9 +7,9 @@
       <text class="toolbar-title">案例管理 ({{total}})</text>
     </view>
     <view class="toolbar-right">
-      <text class="toolbar-btn" bindtap="onAssist">🤖 AI辅助</text>
-      <text class="toolbar-btn" bindtap="onDownloadTemplate">📥 模板</text>
-      <text class="toolbar-btn" bindtap="onImportExcel">📤 导入</text>
+      <text class="toolbar-btn" bindtap="onAssist">AI辅助</text>
+      <text class="toolbar-btn" bindtap="onDownloadTemplate">模板</text>
+      <text class="toolbar-btn" bindtap="onImportExcel">导入</text>
       <text class="toolbar-btn" bindtap="onAdd">+ 新增</text>
     </view>
   </view>
@@ -48,8 +49,8 @@
         <text class="tag tag-info">{{item.dataStatus || 'draft'}}</text>
       </view>
       <view class="admin-case-meta">
-        <text>🌳 {{item.treeSpecies || '未知树种'}}</text>
-        <text>📍 {{item.region || '未知地区'}}</text>
+        <text>{{item.treeSpecies || '未知树种'}}</text>
+        <text>{{item.region || '未知地区'}}</text>
       </view>
       <view class="admin-case-code" wx:if="{{item.caseCode}}">
         <text>编号：{{item.caseCode}}</text>
@@ -68,7 +69,7 @@
 
   <view class="empty-state" wx:if="{{cases.length === 0 && !loading}}">
     <text>暂未创建案例</text>
-    <text style="font-size:24rpx;color:#999;margin-top:8rpx" bindtap="onAdd">点击上方"+ 新增"开始创建</text>
+    <text class="empty-action" bindtap="onAdd">点击上方"+ 新增"开始创建</text>
   </view>
 
   <view class="load-more" wx:if="{{hasMore}}" bindtap="loadMore">

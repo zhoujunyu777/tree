@@ -10,17 +10,21 @@ page {
   overflow: hidden;
 }
 
-/* 顶部品牌区 */
-.hero {
+/* 沉浸式顶部导航与品牌区 */
+.top-shell {
   position: relative;
   margin: 0 -28rpx;
-  padding: 56rpx 36rpx 110rpx;
   overflow: hidden;
   background:
     radial-gradient(circle at 18% 12%, rgba(170, 203, 163, 0.22), transparent 32%),
     linear-gradient(145deg, #143628 0%, #1d4b36 55%, #2f674b 100%);
   border-radius: 0 0 52rpx 52rpx;
   box-shadow: 0 18rpx 42rpx rgba(20, 54, 40, 0.18);
+}
+
+.hero {
+  position: relative;
+  padding: 38rpx 36rpx 110rpx;
 }
 
 .hero-glow {
@@ -95,7 +99,7 @@ page {
 .tree-rings {
   position: absolute;
   right: -40rpx;
-  bottom: -26rpx;
+  bottom: -18rpx;
   width: 270rpx;
   height: 270rpx;
   opacity: 0.28;
@@ -116,7 +120,7 @@ page {
 
 .branch-decoration {
   position: absolute;
-  top: 30rpx;
+  top: 10rpx;
   right: 42rpx;
   width: 150rpx;
   height: 120rpx;

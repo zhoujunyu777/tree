@@ -1,7 +1,10 @@
 <!-- pages/index/index.wxml -->
 <view class="container home-page">
-  <!-- 顶部品牌区 -->
-  <view class="hero">
+  <!-- 沉浸式顶部导航与品牌区 -->
+  <view class="top-shell">
+    <custom-navbar title="名木古树案例库" show-back="{{false}}" immersive="{{true}}"></custom-navbar>
+
+    <view class="hero">
     <view class="hero-glow hero-glow-left"></view>
     <view class="hero-glow hero-glow-right"></view>
     <view class="tree-rings">
@@ -16,11 +19,12 @@
       <view class="branch-leaf leaf-three"></view>
     </view>
 
-    <view class="hero-content">
-      <text class="hero-title">名木古树养护救治</text>
-      <text class="hero-subtitle">案例库平台</text>
-      <view class="hero-divider">
-        <view class="hero-divider-dot"></view>
+      <view class="hero-content">
+        <text class="hero-title">名木古树养护救治</text>
+        <text class="hero-subtitle">案例库平台</text>
+        <view class="hero-divider">
+          <view class="hero-divider-dot"></view>
+        </view>
       </view>
     </view>
   </view>
