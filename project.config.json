@@ -1,7 +1,36 @@
 {
   "description": "项目配置文件",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".git"
+      },
+      {
+        "type": "folder",
+        "value": "backend"
+      },
+      {
+        "type": "folder",
+        "value": "original_project"
+      },
+      {
+        "type": "suffix",
+        "value": ".jar"
+      },
+      {
+        "type": "suffix",
+        "value": ".db"
+      },
+      {
+        "type": "suffix",
+        "value": ".log"
+      },
+      {
+        "type": "suffix",
+        "value": ".gz"
+      }
+    ],
     "include": []
   },
   "setting": {

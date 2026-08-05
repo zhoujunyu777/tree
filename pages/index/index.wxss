@@ -720,3 +720,126 @@ page {
 .page-bottom-space {
   height: 48rpx;
 }
+
+/* 核心数据统计 */
+.home-stats {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin: -34rpx 28rpx 28rpx;
+  padding: 26rpx 10rpx;
+  box-shadow: 0 10rpx 28rpx rgba(20, 54, 40, 0.14);
+  position: relative;
+  z-index: 2;
+}
+
+.home-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-stat-num {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1c2b22;
+  line-height: 1.15;
+}
+
+.home-stat-hot .home-stat-num {
+  color: #d64541;
+}
+
+.home-stat-label {
+  font-size: 21rpx;
+  color: #8a9c90;
+  margin-top: 8rpx;
+}
+
+.home-stat-divider {
+  width: 1rpx;
+  height: 44rpx;
+  background: #e8eee6;
+  flex-shrink: 0;
+}
+
+/* 功能入口 */
+.entry-row {
+  display: flex;
+  gap: 14rpx;
+}
+
+.entry-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f4f8f4;
+  border-radius: 16rpx;
+  padding: 22rpx 0 18rpx;
+}
+
+.entry-icon {
+  width: 52rpx;
+  height: 52rpx;
+}
+
+.entry-text {
+  font-size: 23rpx;
+  color: #3d4f44;
+  margin-top: 10rpx;
+  font-weight: 500;
+}
+
+.broadcast-list {
+  margin-top: 18rpx;
+  border-top: 1rpx solid #eef2ec;
+  padding-top: 8rpx;
+}
+
+.broadcast-item {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 14rpx 4rpx;
+  border-bottom: 1rpx solid #f4f7f2;
+  font-size: 24rpx;
+}
+
+.broadcast-time {
+  color: #8a9c90;
+  flex-shrink: 0;
+}
+
+.broadcast-tree {
+  color: #4a5a50;
+  flex-shrink: 0;
+}
+
+.broadcast-disaster {
+  color: #1c2b22;
+  flex: 1;
+}
+
+.broadcast-level {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.broadcast-level.level-RED { background: #d64541; }
+.broadcast-level.level-ORANGE { background: #e07b39; }
+.broadcast-level.level-YELLOW { background: #d9a13b; }
+.broadcast-level.level-BLUE { background: #3b82c4; }
+
+.broadcast-empty {
+  margin-top: 14rpx;
+  text-align: center;
+  color: #8a9c90;
+  font-size: 24rpx;
+  padding: 18rpx 0;
+}

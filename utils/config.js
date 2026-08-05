@@ -43,7 +43,48 @@ const config = {
   ],
 
   // 效果评估等级
-  effectLevels: ['优', '良', '中', '差', '无效']
+  effectLevels: ['优', '良', '中', '差', '无效'],
+
+  // ==================== 预警系统（新项目后端） ====================
+  // 新项目 Spring Boot 后端地址（古树档案 / 预警 / 实时天气 / 风险评估）
+  // 本地开发：http://localhost:9200（开发者工具已关闭域名校验）
+  // 真机 / 公网演示：部署后改为 https 地址
+  warningApiBaseUrl: 'http://localhost:9200',
+
+  // 灾害类型中文名
+  disasterNames: {
+    WIND: '大风',
+    RAIN: '暴雨',
+    HEAT: '高温',
+    THUNDER: '雷电',
+    SNOW: '降雪',
+    COLD: '低温',
+    DRY: '干旱',
+    MULTI: '综合预警'
+  },
+
+  // 预警等级配置（用于徽标与颜色）
+  warningLevels: [
+    { value: 'RED', label: '红色', color: '#d64541' },
+    { value: 'ORANGE', label: '橙色', color: '#e07b39' },
+    { value: 'YELLOW', label: '黄色', color: '#d9a13b' },
+    { value: 'BLUE', label: '蓝色', color: '#3b82c4' },
+    { value: 'NORMAL', label: '正常', color: '#8a9c90' }
+  ],
+
+  // 风险评估（单灾害模拟）类型选项
+  disasterOptions: [
+    { value: 'WIND', label: '大风', key: '风速', field: 'windSpeed', unit: 'km/h' },
+    { value: 'RAIN', label: '暴雨', key: '1小时降雨量', field: 'precip', unit: 'mm' },
+    { value: 'HEAT', label: '高温', key: '气温', field: 'temp', unit: '°C' },
+    { value: 'COLD', label: '低温', key: '气温', field: 'temp', unit: '°C' },
+    { value: 'THUNDER', label: '雷电', key: '天气现象', field: 'thunder' },
+    { value: 'SNOW', label: '降雪', key: '天气现象', field: 'snow' }
+  ],
+
+  // 雷电 / 降雪快速选项
+  thunderOptions: ['无', '雷阵雨', '强雷阵雨', '雷阵雨伴有冰雹'],
+  snowOptions: ['无', '小雪', '中雪', '大雪', '暴雪']
 }
 
 module.exports = config

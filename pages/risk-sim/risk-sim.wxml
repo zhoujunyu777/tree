@@ -1,0 +1,128 @@
+<!-- pages/risk-sim/risk-sim.wxml -->
+<view class="container">
+  <!-- 说明 -->
+  <view class="intro-card">
+    <text class="intro-title">古树灾害风险评估</text>
+    <text class="intro-text">选择古树与灾害类型，输入天气条件，基于 BV × HZ × (1 + Alpha) 模型计算风险等级。</text>
+  </view>
+
+  <!-- 参数选择 -->
+  <view class="section-card">
+    <view class="section-title">评估参数</view>
+
+    <view class="form-row">
+      <text class="form-label">古树</text>
+      <view class="form-value form-select" bindtap="onOpenTreePicker">
+        <text class="form-select-text">{{treeOptions[treeIndex].label || '请选择古树'}}</text>
+        <text class="picker-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="form-row">
+      <text class="form-label">灾害类型</text>
+      <picker mode="selector" range="{{disasterOptions}}" range-key="label" value="{{disasterIndex}}" bindchange="onDisasterChange">
+        <view class="form-value">
+          <text>{{disasterOptions[disasterIndex].label}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 天气输入 -->
+    <view class="form-row" wx:if="{{disaster.value === 'WIND'}}">
+      <text class="form-label">风速</text>
+      <input class="form-input" type="digit" placeholder="如 75" value="{{inputs.windSpeed}}" data-field="windSpeed" bindinput="onInput" />
+      <text class="form-unit">km/h</text>
+    </view>
+    <view class="form-row" wx:if="{{disaster.value === 'RAIN'}}">
+      <text class="form-label">1小时降雨量</text>
+      <input class="form-input" type="digit" placeholder="如 45" value="{{inputs.precip}}" data-field="precip" bindinput="onInput" />
+      <text class="form-unit">mm</text>
+    </view>
+    <view class="form-row" wx:if="{{disaster.value === 'HEAT' || disaster.value === 'COLD'}}">
+      <text class="form-label">气温</text>
+      <input class="form-input" type="text" placeholder="{{disaster.value === 'COLD' ? '如 -12' : '如 38'}}" value="{{inputs.temp}}" data-field="temp" bindinput="onInput" />
+      <text class="form-unit">°C</text>
+    </view>
+
+    <!-- 雷电 / 降雪快捷选项 -->
+    <view class="chip-row" wx:if="{{disaster.value === 'THUNDER'}}">
+      <view
+        class="chip {{inputs.thunder === item ? 'active' : ''}}"
+        wx:for="{{thunderOptions}}"
+        wx:key="*this"
+        data-value="{{item}}"
+        bindtap="onThunderTap"
+      >{{item}}</view>
+    </view>
+    <view class="chip-row" wx:if="{{disaster.value === 'SNOW'}}">
+      <view
+        class="chip {{inputs.snow === item ? 'active' : ''}}"
+        wx:for="{{snowOptions}}"
+        wx:key="*this"
+        data-value="{{item}}"
+        bindtap="onSnowTap"
+      >{{item}}</view>
+    </view>
+
+    <!-- BV 开关 -->
+    <view class="form-row switch-row">
+      <text class="form-label">启用 BV 脆弱度模型</text>
+      <switch checked="{{enableBv}}" color="#2d6a4f" bindchange="onToggleBv" />
+    </view>
+
+    <!-- 实时天气填充 -->
+    <view class="real-weather-btn" wx:if="{{hasRealWeather}}" bindtap="onUseRealWeather">填入实时天气</view>
+  </view>
+
+  <!-- 运行按钮 -->
+  <view class="run-btn {{loading ? 'run-btn-disabled' : ''}}" bindtap="onRun">
+    <text>{{loading ? '计算中...' : '开始评估'}}</text>
+  </view>
+
+  <!-- 结果 -->
+  <view class="result-card" wx:if="{{result}}">
+    <view class="result-head">
+      <view class="result-level" style="background:{{result.levelInfo.color}}">
+        <text class="result-level-text">{{result.levelInfo.label}}预警</text>
+      </view>
+      <text class="result-score">{{result.formattedScore || result.score}}</text>
+    </view>
+    <view class="result-reason" wx:if="{{result.reason}}">
+      <text>{{result.reason}}</text>
+    </view>
+    <view class="result-grid">
+      <view class="result-item" wx:for="{{resultRows}}" wx:key="label">
+        <text class="result-item-label">{{item.label}}</text>
+        <text class="result-item-value">{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view style="height:40rpx"></view>
+</view>
+
+<!-- 选树弹层 -->
+<view class="tree-mask" wx:if="{{showTreeModal}}" bindtap="onCloseTreePicker"></view>
+<view class="tree-sheet" wx:if="{{showTreeModal}}">
+  <view class="tree-sheet-head">
+    <text class="tree-sheet-title">选择古树</text>
+    <text class="tree-sheet-close" bindtap="onCloseTreePicker">完成</text>
+  </view>
+  <view class="tree-sheet-search">
+    <input placeholder="输入编号或树种搜索" value="{{treeSearch}}" bindinput="onTreeSearchInput" />
+  </view>
+  <scroll-view class="tree-sheet-list" scroll-y="true">
+    <view
+      class="tree-sheet-item {{treeIndex === item.index ? 'active' : ''}}"
+      wx:for="{{filteredTreeOptions}}"
+      wx:key="code"
+      data-index="{{item.index}}"
+      bindtap="onSelectTreeFromModal"
+    >
+      <text class="tree-sheet-name">{{item.label}}</text>
+      <text class="tree-sheet-check" wx:if="{{treeIndex === item.index}}">✓</text>
+    </view>
+    <view class="tree-sheet-empty" wx:if="{{filteredTreeOptions.length === 0}}">无匹配古树</view>
+  </scroll-view>
+</view>
