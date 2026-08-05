@@ -19,6 +19,12 @@
   box-shadow: none;
 }
 
+/* 沉浸式页面由父级提供连续背景，避免组件装饰在导航底部被裁切。 */
+.navbar-shell.navbar-immersive .navbar-glow,
+.navbar-shell.navbar-immersive .navbar-rings {
+  display: none;
+}
+
 .navbar-safe {
   position: relative;
   z-index: 3;
