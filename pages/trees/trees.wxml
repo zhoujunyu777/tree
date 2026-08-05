@@ -1,0 +1,115 @@
+<!-- pages/trees/trees.wxml -->
+<view class="container">
+  <!-- 顶部统计 -->
+  <view class="tree-stats">
+    <view class="tree-stat-item">
+      <text class="tree-stat-num">{{stats.totalTrees}}</text>
+      <text class="tree-stat-label">收录古树</text>
+    </view>
+    <view class="tree-stat-item">
+      <text class="tree-stat-num">{{stats.speciesCount}}</text>
+      <text class="tree-stat-label">古树种类</text>
+    </view>
+    <view class="tree-stat-item">
+      <text class="tree-stat-num">{{stats.firstLevelTrees}}</text>
+      <text class="tree-stat-label">一级古树</text>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input
+      placeholder="搜索编号、树种、科、评价..."
+      value="{{keyword}}"
+      bindinput="onKeywordInput"
+      bindconfirm="onSearch"
+    />
+    <text class="search-btn" bindtap="onSearch">搜索</text>
+  </view>
+
+  <!-- 保护等级筛选 -->
+  <scroll-view class="filter-scroll" scroll-x="true">
+    <view class="filter-tags">
+      <view
+        class="filter-tag {{level === item ? 'active' : ''}}"
+        wx:for="{{levels}}"
+        wx:key="*this"
+        data-value="{{item}}"
+        bindtap="onLevelTap"
+      >{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 树种筛选 -->
+  <view class="species-picker">
+    <picker mode="selector" range="{{speciesOptions}}" value="{{speciesIndex}}" bindchange="onSpeciesChange">
+      <view class="picker-display">
+        <text>🌳 树种：{{speciesOptions[speciesIndex]}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 结果统计 -->
+  <view class="result-info" wx:if="{{!loading}}">
+    <text>共 {{total}} 株古树</text>
+  </view>
+
+  <!-- 首屏骨架屏 -->
+  <view wx:if="{{loading && list.length === 0}}" class="skeleton-list">
+    <view class="skeleton-card" wx:for="{{[1, 2, 3]}}" wx:key="*this">
+      <view class="skeleton-line skeleton-line-title"></view>
+      <view class="skeleton-line skeleton-line-meta"></view>
+      <view class="skeleton-line skeleton-line-short"></view>
+    </view>
+  </view>
+
+  <!-- 古树列表 -->
+  <view wx:if="{{list.length > 0}}">
+    <view
+      class="tree-card"
+      wx:for="{{list}}"
+      wx:key="treeCode"
+      data-code="{{item.treeCode}}"
+      bindtap="onTapTree"
+    >
+      <view class="tree-card-head">
+        <view class="tree-card-title">
+          <text class="tree-name">{{item.treeSpecies || '未知树种'}}</text>
+          <text class="tree-code">{{item.treeCode}}</text>
+        </view>
+        <text class="level-badge level-{{item.levelClass}}">{{item.protectionLevel || '未定级'}}</text>
+      </view>
+      <view class="tree-meta">
+        <text class="meta-item" wx:if="{{item.familyName}}">科：{{item.familyName}}</text>
+        <text class="meta-item" wx:if="{{item.treeType}}">{{item.treeType}}</text>
+        <text class="meta-item" wx:if="{{item.estimatedAge}}">树龄约 {{item.estimatedAge}} 年</text>
+      </view>
+      <view class="tree-meta">
+        <text class="meta-item" wx:if="{{item.treeHeight}}">高 {{item.treeHeight}}m</text>
+        <text class="meta-item" wx:if="{{item.bustCircumference}}">胸围 {{item.bustCircumference}}cm</text>
+        <text class="meta-item" wx:if="{{item.crownAvg}}">冠幅 {{item.crownAvg}}m</text>
+      </view>
+      <view class="tree-eval" wx:if="{{item.totalEval}}">
+        <text>{{item.totalEval}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+    <text>暂无匹配的古树</text>
+    <text class="empty-state-hint">可尝试更换筛选条件</text>
+  </view>
+
+  <!-- 加载中 / 加载更多 -->
+  <view class="load-more" wx:if="{{loading && list.length > 0}}">
+    <text>加载中...</text>
+  </view>
+  <view class="load-more" wx:if="{{!loading && hasMore}}">
+    <text bindtap="loadMore">上拉加载更多</text>
+  </view>
+  <view class="load-more" wx:if="{{!loading && !hasMore && list.length > 0}}">
+    <text>— 已经到底了 —</text>
+  </view>
+</view>

@@ -1,18 +1,19 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/trees/trees",
     "pages/case-list/case-list",
     "pages/case-detail/case-detail",
-    "pages/graph/graph",
-    "pages/admin-login/admin-login",
-    "pages/admin-case-list/admin-case-list",
-    "pages/admin-case-edit/admin-case-edit",
-    "pages/admin-assist/admin-assist"
+    "pages/warnings/warnings",
+    "pages/warning-detail/warning-detail",
+    "pages/tree-detail/tree-detail",
+    "pages/risk-sim/risk-sim",
+    "pages/graph/graph"
   ],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#173d2b",
-    "navigationBarTitleText": "名木古树案例库",
+    "navigationBarTitleText": "古树名木预警平台",
     "navigationBarTextStyle": "white"
   },
   "tabBar": {
@@ -28,10 +29,22 @@
         "selectedIconPath": "images/tab-home-active.png"
       },
       {
+        "pagePath": "pages/trees/trees",
+        "text": "古树",
+        "iconPath": "images/tab-tree.png",
+        "selectedIconPath": "images/tab-tree-active.png"
+      },
+      {
         "pagePath": "pages/case-list/case-list",
         "text": "案例库",
         "iconPath": "images/tab-case.png",
         "selectedIconPath": "images/tab-case-active.png"
+      },
+      {
+        "pagePath": "pages/warnings/warnings",
+        "text": "预警",
+        "iconPath": "images/tab-warn.png",
+        "selectedIconPath": "images/tab-warn-active.png"
       },
       {
         "pagePath": "pages/graph/graph",

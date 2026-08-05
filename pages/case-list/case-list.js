@@ -22,6 +22,7 @@ Page({
   onLoad(options) {
     if (options.keyword) this.setData({ keyword: options.keyword })
     if (options.treeCategory) this.setData({ treeCategory: options.treeCategory })
+    if (options.treeSpecies) this.setData({ treeSpecies: options.treeSpecies })
     this.loadCases(true)
   },
 
@@ -84,6 +85,11 @@ Page({
   onFilterCategory(e) {
     const val = e.currentTarget.dataset.value
     this.setData({ treeCategory: this.data.treeCategory === val ? '' : val })
+    this.loadCases(true)
+  },
+
+  onClearSpecies() {
+    this.setData({ treeSpecies: '' })
     this.loadCases(true)
   }
 })

@@ -15,6 +15,11 @@
   <!-- 分类筛选 -->
   <scroll-view class="filter-scroll" scroll-x="true">
     <view class="filter-tags">
+      <view
+        class="filter-tag active"
+        wx:if="{{treeSpecies}}"
+        bindtap="onClearSpecies"
+      >{{treeSpecies}} ×</view>
       <view 
         class="filter-tag {{treeCategory === '' ? 'active' : ''}}"
         data-value=""

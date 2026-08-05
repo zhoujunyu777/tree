@@ -220,7 +220,7 @@
         data-url="{{item.imagePath}}"
         bindtap="onPreviewImage"
       >
-        <image src="{{item.imagePath}}" mode="aspectFill" lazy-load></image>
+        <image src="{{item.imageUrl || item.imagePath}}" mode="aspectFill" lazy-load></image>
       </view>
     </view>
     <view class="empty-state" wx:else>

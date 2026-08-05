@@ -1,7 +1,0 @@
-{
-  "navigationStyle": "custom",
-  "navigationBarTitleText": "编辑案例",
-  "usingComponents": {
-    "custom-navbar": "/components/custom-navbar/custom-navbar"
-  }
-}

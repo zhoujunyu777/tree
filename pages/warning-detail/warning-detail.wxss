@@ -1,0 +1,138 @@
+/* pages/warning-detail/warning-detail.wxss */
+page {
+  background: #f2f5f0;
+}
+
+.detail-header {
+  background: linear-gradient(145deg, #1d4b36 0%, #2f674b 100%);
+  padding: 48rpx 36rpx 90rpx;
+  border-radius: 0 0 40rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.level-circle {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10rpx 28rpx rgba(0, 0, 0, 0.22);
+}
+
+.level-circle-text {
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.detail-title {
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-top: 22rpx;
+}
+
+.detail-sub {
+  color: rgba(239, 247, 240, 0.76);
+  font-size: 26rpx;
+  margin-top: 10rpx;
+}
+
+.score-card {
+  margin: -52rpx 28rpx 24rpx;
+  background: #ffffff;
+  border-radius: 22rpx;
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 10rpx 28rpx rgba(20, 54, 40, 0.14);
+  position: relative;
+  z-index: 2;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: #8a9c90;
+}
+
+.score-num {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #1c2b22;
+  margin-top: 6rpx;
+}
+
+.section-card {
+  margin: 0 28rpx 22rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 26rpx;
+  box-shadow: 0 4rpx 16rpx rgba(28, 43, 34, 0.05);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1c2b22;
+  padding-left: 18rpx;
+  border-left: 6rpx solid #2d6a4f;
+  margin-bottom: 20rpx;
+}
+
+.info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.info-label {
+  font-size: 25rpx;
+  color: #8a9c90;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #1c2b22;
+  text-align: right;
+  word-break: break-all;
+}
+
+.reason-text {
+  font-size: 26rpx;
+  color: #4a5a50;
+  line-height: 1.7;
+}
+
+.view-tree-btn {
+  margin: 8rpx 28rpx 0;
+  background: #2d6a4f;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+  padding: 24rpx 0;
+  border-radius: 18rpx;
+}
+
+.loading-container {
+  padding-top: 200rpx;
+}
+
+.empty-state {
+  display: flex;
+  justify-content: center;
+  color: #8a9c90;
+  font-size: 28rpx;
+}

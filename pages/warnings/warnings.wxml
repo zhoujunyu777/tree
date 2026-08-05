@@ -1,0 +1,101 @@
+<!-- pages/warnings/warnings.wxml -->
+<view class="container">
+  <!-- 统计卡片 -->
+  <view class="warn-stats">
+    <view class="warn-stat warn-stat-red">
+      <text class="warn-stat-num">{{stats.todayWarnings}}</text>
+      <text class="warn-stat-label">今日预警</text>
+    </view>
+    <view class="warn-stat warn-stat-red">
+      <text class="warn-stat-num">{{stats.redWarnings}}</text>
+      <text class="warn-stat-label">红色预警</text>
+    </view>
+    <view class="warn-stat warn-stat-orange">
+      <text class="warn-stat-num">{{stats.orangeWarnings}}</text>
+      <text class="warn-stat-label">橙色预警</text>
+    </view>
+    <view class="warn-stat warn-stat-blue">
+      <text class="warn-stat-num">{{stats.unsentWarnings}}</text>
+      <text class="warn-stat-label">待通知</text>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input
+      placeholder="搜索古树编号..."
+      value="{{keyword}}"
+      bindinput="onKeywordInput"
+      bindconfirm="onSearch"
+    />
+    <text class="search-btn" bindtap="onSearch">搜索</text>
+  </view>
+
+  <!-- 等级筛选 -->
+  <scroll-view class="filter-scroll" scroll-x="true">
+    <view class="filter-tags">
+      <view
+        class="filter-tag {{level === item.value ? 'active' : ''}}"
+        wx:for="{{levels}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        bindtap="onLevelTap"
+      >{{item.label}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 结果统计 -->
+  <view class="result-info" wx:if="{{!loading}}">
+    <text>共 {{total}} 条预警记录</text>
+  </view>
+
+  <!-- 首屏骨架屏 -->
+  <view wx:if="{{loading && list.length === 0}}" class="skeleton-list">
+    <view class="skeleton-card" wx:for="{{[1, 2, 3]}}" wx:key="*this">
+      <view class="skeleton-line skeleton-line-title"></view>
+      <view class="skeleton-line skeleton-line-meta"></view>
+      <view class="skeleton-line skeleton-line-short"></view>
+    </view>
+  </view>
+
+  <!-- 预警列表 -->
+  <view wx:if="{{list.length > 0}}">
+    <view
+      class="warn-card"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onTapWarning"
+    >
+      <view class="warn-card-left" style="background:{{item.levelInfo.color}}">
+        <text class="warn-level-text">{{item.levelInfo.label}}</text>
+      </view>
+      <view class="warn-card-body">
+        <view class="warn-card-head">
+          <text class="warn-disaster">{{item.disasterName}}</text>
+          <text class="warn-time">{{item.createTimeText}}</text>
+        </view>
+        <text class="warn-tree">古树：{{item.treeCode}}</text>
+        <text class="warn-score">风险评分：{{item.riskScore}}</text>
+        <text class="warn-reason" wx:if="{{item.triggerReason}}">{{item.triggerReason}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{list.length === 0 && !loading}}">
+    <text>暂无预警记录</text>
+    <text class="empty-state-hint">当古树面临灾害风险时会在这里展示</text>
+  </view>
+
+  <!-- 加载中 / 加载更多 -->
+  <view class="load-more" wx:if="{{loading && list.length > 0}}">
+    <text>加载中...</text>
+  </view>
+  <view class="load-more" wx:if="{{!loading && hasMore}}">
+    <text bindtap="loadMore">上拉加载更多</text>
+  </view>
+  <view class="load-more" wx:if="{{!loading && !hasMore && list.length > 0}}">
+    <text>— 已经到底了 —</text>
+  </view>
+</view>

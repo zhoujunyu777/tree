@@ -176,17 +176,17 @@ CREATE TABLE IF NOT EXISTS case_entity_relation (
 -- 插入示例数据：一棵古树的养护案例
 INSERT INTO case_info (case_code, case_name, tree_species, tree_variety, tree_category, region, specific_location, site_type, source_type, summary, health_status, weakness_level, weakness_level_basis, diagnosis_desc, effect_desc, effect_level, data_status)
 SELECT 'CASE-2025-001', '北京中山公园千年古柏复壮案例', '侧柏', '古侧柏', '古树名木', '华北地区', '北京市东城区中山公园', '城市公园', '养护档案', '该古柏树龄约1000年，因土壤板结、根系受损、病虫害等原因出现枝叶稀疏、顶梢枯萎等症状。通过土壤改良、根系复壮、病虫害防治等综合措施，树木健康状况明显改善。', '已恢复', 3, '枝叶稀疏、顶梢枯萎、土壤板结严重', '土壤板结导致根系呼吸受阻，白蚁危害加速衰弱', '经过两年综合养护，新梢生长量增加40%，叶色恢复正常', '显著改善', 'reviewed'
-WHERE NOT EXISTS (SELECT 1 FROM case_info WHERE case_code = 'CASE-2025-001');
+WHERE NOT EXISTS (SELECT 1 FROM case_info);
 
 -- 插入第二条例数据
 INSERT INTO case_info (case_code, case_name, tree_species, tree_variety, tree_category, region, specific_location, site_type, source_type, summary, health_status, weakness_level, weakness_level_basis, diagnosis_desc, effect_desc, effect_level, data_status)
 SELECT 'CASE-2025-002', '杭州西湖古樟树救治案例', '香樟', '古樟树', '古树名木', '华东地区', '浙江省杭州市西湖景区', '景区', '养护档案', '树龄约800年的古樟树因台风导致主枝劈裂，同时遭受樟巢螟危害。通过伤口处理、支撑加固和虫害防治，古树成功存活。', '已恢复', 4, '主枝劈裂严重，虫害面积广', '台风机械损伤合并病虫害导致树木濒危', '加固支撑后树体稳定，伤口愈合良好，虫害已控制', '显著改善', 'reviewed'
-WHERE NOT EXISTS (SELECT 1 FROM case_info WHERE case_code = 'CASE-2025-002');
+WHERE NOT EXISTS (SELECT 1 FROM case_info);
 
 -- 插入第三条例数据
 INSERT INTO case_info (case_code, case_name, tree_species, tree_variety, tree_category, region, specific_location, site_type, source_type, summary, health_status, weakness_level, effect_desc, effect_level, data_status)
 SELECT 'CASE-2025-003', '成都杜甫草堂古银杏养护', '银杏', '古银杏', '古树名木', '西南地区', '四川省成都市青羊区', '文化景区', '养护日志', '树龄约500年古银杏，因路面硬化导致根系生长空间受限，树势逐年衰退。通过破除硬化和扩大树池等措施改善生长环境。', '待恢复', 3, '破除硬化后树势有所恢复，需持续观察', '部分改善', 'reviewed'
-WHERE NOT EXISTS (SELECT 1 FROM case_info WHERE case_code = 'CASE-2025-003');
+WHERE NOT EXISTS (SELECT 1 FROM case_info);
 
 -- 示例树体档案
 INSERT INTO case_tree_profile (case_id, tree_age, planting_time, tree_height, dbh, ground_diameter, crown_width, growth_status, preservation_grade, remark)
